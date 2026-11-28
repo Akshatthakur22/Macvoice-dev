@@ -47,13 +47,13 @@ const docsHowToSchema = {
     {
       "@type": "HowToStep",
       name: "Download MacVoice",
-      text: "Download MacVoice.dmg (under 1 MB) for free from macvoice.akshatt.in/download.",
+      text: "Download MacVoice.dmg (under 1 MB) for free from macvoice.akshatt.in/download, or run 'brew install --cask akshatthakur22/tap/mac-voice'.",
       position: 1,
     },
     {
       "@type": "HowToStep",
       name: "Install to Applications",
-      text: "Open MacVoice.dmg and drag MacVoice into the Applications folder. Launch it from Applications, not from inside the disk image.",
+      text: "Open MacVoice.dmg and drag MacVoice into the Applications folder, then launch it from Applications, not from inside the disk image. Homebrew installs skip this step.",
       position: 2,
     },
     {
@@ -132,10 +132,10 @@ export default function DocsPage() {
             <DocHeading icon={BookOpen}>1. Install & start</DocHeading>
             <ol className="list-decimal list-inside space-y-3 pl-2 text-[#6E6E73]">
               <li>
-                Download <code className={code}>MacVoice.dmg</code> for free from the <a href="/download" className="text-[#0071E3] hover:underline">download page</a>.
+                Download <code className={code}>MacVoice.dmg</code> for free from the <a href="/download" className="text-[#0071E3] hover:underline">download page</a>, or install it with Homebrew: <code className={code}>brew install --cask akshatthakur22/tap/mac-voice</code>.
               </li>
               <li>
-                Open the DMG and drag <strong>MacVoice</strong> onto the <strong>Applications</strong> shortcut. Don&apos;t run it from inside the disk image.
+                If you used the DMG, open it and drag <strong>MacVoice</strong> onto the <strong>Applications</strong> shortcut (don&apos;t run it from inside the disk image). Homebrew already installs it into Applications.
               </li>
               <li>
                 Open MacVoice from Applications or Spotlight. A microphone icon labelled <strong>MacVoice</strong> appears in your menu bar. Click it → <strong>MacVoice Settings…</strong> to open the MacVoice window any time.
@@ -297,7 +297,7 @@ export default function DocsPage() {
             </p>
             <div className="p-4 rounded-2xl bg-[#F5F5F7] border border-[#E8E8ED] font-mono text-xs text-[#1D1D1F] leading-relaxed">
               1. Quit MacVoice from the menu bar.<br />
-              2. Drag /Applications/MacVoice.app to the Trash.<br />
+              2. Drag /Applications/MacVoice.app to the Trash, or run <code className={code}>brew uninstall --cask mac-voice</code> if you installed it with Homebrew.<br />
               3. (Optional) remove settings: defaults delete com.typer.voicetyping
             </div>
           </section>

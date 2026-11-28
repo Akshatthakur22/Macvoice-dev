@@ -96,6 +96,12 @@ export const homeFaqs: FAQItem[] = [
   },
   {
     group: "The app",
+    question: "Can I install MacVoice with Homebrew?",
+    answer:
+      "Yes. Run 'brew install --cask akshatthakur22/tap/mac-voice' in Terminal. It installs the same free app as the direct download, just without opening a DMG yourself.\n\nTo update later, run 'brew upgrade --cask mac-voice'. To remove it, 'brew uninstall --cask mac-voice'.",
+  },
+  {
+    group: "The app",
     question: "Why is the download so small?",
     answer:
       "MacVoice uses the speech engine already built into macOS instead of bundling its own AI model, so the app is under 1 MB.\n\nIf your Mac has never used on-device speech for your language, macOS downloads Apple's model once on first use.",

@@ -6,6 +6,7 @@ import { SetupSteps } from "@/components/support/SetupSteps";
 import { SupportPicker } from "@/components/support/SupportPicker";
 import { ShareMacVoice } from "@/components/support/ShareMacVoice";
 import { DownloadStarter } from "@/components/support/DownloadStarter";
+import { BrewInstall } from "@/components/support/BrewInstall";
 
 export const metadata: Metadata = {
   title: "Downloading MacVoice",
@@ -32,6 +33,11 @@ export default function DownloadPage() {
             · macOS 26 or later
           </p>
           <DownloadStarter />
+
+          <div className="mt-8 w-full max-w-[420px]">
+            <p className="text-caption text-ink-3">Prefer Homebrew?</p>
+            <BrewInstall className="mt-2" />
+          </div>
         </div>
 
         <section aria-labelledby="setup" className="mt-12">

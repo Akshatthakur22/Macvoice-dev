@@ -4,7 +4,7 @@ import { DefaultShortcut } from "@/components/ui/Keycap";
 const STEPS = [
   {
     title: "Open the download",
-    body: "Open MacVoice.dmg and drag MacVoice into your Applications folder.",
+    body: "Open MacVoice.dmg and drag MacVoice into your Applications folder. Installed with Homebrew? MacVoice is already in Applications.",
   },
   {
     title: "Allow two permissions",
