@@ -1,6 +1,6 @@
 # MacVoice
 
-> MacVoice is a private voice typing (dictation) app for Mac. Press a global shortcut (default Control + Option + Space) in any app, speak, and MacVoice types clean, punctuated text at the cursor. Speech recognition runs on the Mac using Apple's on-device SpeechAnalyzer engine (macOS 26+). It is free, with no subscription and no account.
+> MacVoice is a private voice typing (dictation) app for Mac. Press a global shortcut (default Option + Space) in any app, speak, and MacVoice types clean, punctuated text at the cursor. Speech recognition runs on the Mac using Apple's on-device SpeechAnalyzer engine (macOS 26+). It is free, with no subscription and no account.
 
 MacVoice is a native Swift menu bar app (under 1 MB) made by independent developer Akshat Thakur. It is for anyone who writes a lot on a Mac (people who live in Slack and email, writers, developers, founders) and wants fast dictation that keeps their voice private.
 

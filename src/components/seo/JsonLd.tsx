@@ -46,7 +46,7 @@ export const homePageSchema = {
         },
       },
       featureList: [
-        "Types at your cursor in any Mac app with a global shortcut (default Control + Option + Space)",
+        "Types at your cursor in any Mac app with a global shortcut (default Option + Space)",
         "On-device speech recognition with Apple SpeechAnalyzer; no audio leaves the Mac",
         "Types with keyboard events instead of the clipboard, so copied content is never touched",
         "Removes filler words (um, uh) and stutters; fixes missing apostrophes and capitalization",

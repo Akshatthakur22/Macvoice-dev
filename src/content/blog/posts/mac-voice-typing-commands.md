@@ -77,4 +77,4 @@ In Terminal, iTerm2, Warp, Ghostty and other terminals, MacVoice only removes fi
 | Punctuation | comma · question mark · exclamation mark · full stop · …period |
 | Structure | new line · new paragraph · bullet point |
 | Undo | scratch that |
-| Start / stop | Control + Option + Space (or your own shortcut) |
+| Start / stop | Option + Space (or your own shortcut) |

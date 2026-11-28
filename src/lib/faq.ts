@@ -44,7 +44,7 @@ export const homeFaqs: FAQItem[] = [
     group: "The app",
     question: "What does MacVoice actually do?",
     answer:
-      "Click into any text box on your Mac, press Control + Option + Space, and talk. MacVoice types what you say right where your cursor is, in whatever app you're using: Slack, Mail, Notes, VS Code, Google Docs in Safari or Chrome, and so on. Press the shortcut again to stop.",
+      "Click into any text box on your Mac, press Option + Space, and talk. MacVoice types what you say right where your cursor is, in whatever app you're using: Slack, Mail, Notes, VS Code, Google Docs in Safari or Chrome, and so on. Press the shortcut again to stop.",
   },
   {
     group: "The app",

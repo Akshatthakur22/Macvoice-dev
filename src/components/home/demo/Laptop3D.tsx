@@ -48,8 +48,8 @@ const ROWS: { h: number; keys: number[] }[] = [
   { h: 1, keys: [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.2] },
   { h: 1, keys: [1, 1, 1, 1.25, 5.05, 1.25, 1, 3] },
 ];
-/* Index of ⌃, ⌥ and Space in the last row: lit while "listening". */
-const SHORTCUT_KEYS = new Set([1, 2, 4]);
+/* Index of ⌥ and Space in the last row: lit while "listening". */
+const SHORTCUT_KEYS = new Set([2, 4]);
 
 function Keyboard({ lit }: { lit: boolean }) {
   return (
@@ -110,7 +110,7 @@ export function Laptop3D({
   style,
 }: {
   screen: React.ReactNode;
-  /** Light up ⌃ ⌥ Space, as if the shortcut is being pressed. */
+  /** Light up ⌥ Space, as if the shortcut is being pressed. */
   lit?: boolean;
   worldRef?: React.Ref<HTMLDivElement>;
   style?: React.CSSProperties;

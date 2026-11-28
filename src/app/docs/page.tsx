@@ -65,7 +65,7 @@ const docsHowToSchema = {
     {
       "@type": "HowToStep",
       name: "Start voice typing",
-      text: "Click into any text box, press Control + Option + Space, and talk. Press the shortcut again to stop.",
+      text: "Click into any text box, press Option + Space, and talk. Press the shortcut again to stop.",
       position: 4,
     },
   ],
@@ -144,7 +144,7 @@ export default function DocsPage() {
                 The first time you start dictating, allow <strong>Microphone</strong> access, then turn MacVoice on in <em>System Settings → Privacy &amp; Security → Accessibility</em> (MacVoice opens that page for you). It notices the change by itself and plays a sound when it&apos;s ready.
               </li>
               <li>
-                Click any text box, press <ShortcutBadge display="⌃⌥Space" size="sm" /> and talk. Press it again to stop. The MacVoice window also has a test box you can try first.
+                Click any text box, press <ShortcutBadge display="⌥Space" size="sm" /> and talk. Press it again to stop. The MacVoice window also has a test box you can try first.
               </li>
             </ol>
             <p className="text-xs text-[#6E6E73]">
@@ -254,7 +254,7 @@ export default function DocsPage() {
               <p>1. Click the <strong>MacVoice</strong> menu bar icon → <strong>MacVoice Settings…</strong></p>
               <p>2. Open the <strong>Shortcut</strong> tab and click the button showing your current shortcut.</p>
               <p>
-                3. Press the new combination. It must include Control, Option or Command (e.g. <ShortcutBadge display="⌥Space" size="sm" /> or <ShortcutBadge display="⌘⇧D" size="sm" />). Press Esc to cancel. If another app already uses it, your old shortcut stays active. <strong>Restore Default</strong> brings back <ShortcutBadge display="⌃⌥Space" size="sm" />.
+                3. Press the new combination. It must include Control, Option or Command (e.g. <ShortcutBadge display="⌥Space" size="sm" /> or <ShortcutBadge display="⌘⇧D" size="sm" />). Press Esc to cancel. If another app already uses it, your old shortcut stays active. <strong>Restore Default</strong> brings back <ShortcutBadge display="⌥Space" size="sm" />.
               </p>
             </div>
           </section>

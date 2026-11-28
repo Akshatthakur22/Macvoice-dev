@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: "Press the shortcut and talk",
-    body: "Click into any text box and press Control, Option and Space. Press it again to stop.",
+    body: "Click into any text box and press Option and Space. Press it again to stop.",
     shortcut: true,
   },
 ];

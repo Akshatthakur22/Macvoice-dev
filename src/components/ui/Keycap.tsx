@@ -28,7 +28,7 @@ export function Keycap({
   );
 }
 
-/** MacVoice's default shortcut: ⌃ ⌥ Space. */
+/** MacVoice's default shortcut: ⌥ Space. */
 export function DefaultShortcut({
   size = "md",
   className,
@@ -41,9 +41,8 @@ export function DefaultShortcut({
     <span
       className={cn("inline-flex items-center align-middle", gap, className)}
       role="img"
-      aria-label="Control Option Space"
+      aria-label="Option Space"
     >
-      <Keycap size={size}>⌃</Keycap>
       <Keycap size={size}>⌥</Keycap>
       <Keycap size={size} className={size === "inline" ? "px-[0.5em]" : "px-4"}>
         Space

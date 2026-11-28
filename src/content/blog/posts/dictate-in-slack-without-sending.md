@@ -44,7 +44,7 @@ In normal writing apps, "new line" is a normal line break. In terminals, MacVoic
 ## A safe way to dictate a Slack message
 
 1. Click into the Slack message box.
-2. Press Control + Option + Space and say: "Hi team comma quick update bullet point the release is on Friday bullet point docs are ready".
+2. Press Option + Space and say: "Hi team comma quick update bullet point the release is on Friday bullet point docs are ready".
 3. Press the shortcut again to stop and read it over.
 4. Press Return when *you're* ready to send.
 

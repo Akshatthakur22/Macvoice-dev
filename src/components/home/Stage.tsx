@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * The hero stage: a MacBook on a white page, Apple-style. On desktops with a mouse,
- * scrolling dives toward its screen ("Press ⌃⌥Space." while the keys light
+ * scrolling dives toward its screen ("Press ⌥Space." while the keys light
  * up), then the 4 demo scenes play on it with a tour panel underneath
  * (700px dive + 4 × 450px = 2,500px, the playbook's cap). Everywhere else
  * (touch, narrow, reduced motion) the laptop sits still and <LiveDemo>

@@ -4,7 +4,7 @@ Official URL: https://macvoice.akshatt.in
 Maker: Akshat Thakur (https://akshatt.in)
 Version: 0.1.2 (November 2026)
 
-> MacVoice is a private voice typing (dictation) app for Mac. Press a global shortcut (default Control + Option + Space) in any app, speak, and MacVoice types clean, punctuated text at the cursor. Speech recognition runs on the Mac using Apple's on-device SpeechAnalyzer engine (macOS 26+). It is free, with no subscription and no account.
+> MacVoice is a private voice typing (dictation) app for Mac. Press a global shortcut (default Option + Space) in any app, speak, and MacVoice types clean, punctuated text at the cursor. Speech recognition runs on the Mac using Apple's on-device SpeechAnalyzer engine (macOS 26+). It is free, with no subscription and no account.
 
 MacVoice is a native Swift menu bar app (under 1 MB) made by independent developer Akshat Thakur. It is for anyone who writes a lot on a Mac (people who live in Slack and email, writers, developers, founders) and wants fast dictation that keeps their voice private.
 
@@ -50,11 +50,11 @@ MacVoice is a native Swift menu bar app (under 1 MB) made by independent develop
 1. Download MacVoice.dmg (free) from https://macvoice.akshatt.in/download and drag MacVoice to Applications.
 2. If macOS blocks the first launch: System Settings → Privacy & Security → Open Anyway (or run `xattr -cr /Applications/MacVoice.app`).
 3. Allow Microphone, then enable MacVoice under System Settings → Privacy & Security → Accessibility.
-4. Click into any text field, press Control + Option + Space, speak; press again to stop.
+4. Click into any text field, press Option + Space, speak; press again to stop.
 
 ## FAQ
 ### What does MacVoice actually do?
-You click into any text box on your Mac, press Control + Option + Space, and talk. MacVoice turns your speech into text and types it right where your cursor is, in whatever app you're using: Slack, Mail, Notes, VS Code, Google Docs in Safari or Chrome, and so on. Press the shortcut again to stop.
+You click into any text box on your Mac, press Option + Space, and talk. MacVoice turns your speech into text and types it right where your cursor is, in whatever app you're using: Slack, Mail, Notes, VS Code, Google Docs in Safari or Chrome, and so on. Press the shortcut again to stop.
 
 ### How is MacVoice different from Apple's built-in dictation?
 MacVoice uses Apple's own on-device speech engine, so recognition quality is in the same family. The difference is what happens after: MacVoice removes 'um' and 'uh', fixes missing apostrophes ('dont' → 'don't'), follows spoken commands like 'new line', 'bullet point' and 'scratch that', lets you teach it your own words and shortcuts, sends a safe line break in chat apps instead of pressing Send, and keeps shell commands untouched in Terminal.

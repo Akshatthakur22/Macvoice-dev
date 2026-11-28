@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const STEPS = [
   {
     title: "Press the shortcut.",
-    body: "Click into any text box, in any app. Then press Control, Option and Space.",
+    body: "Click into any text box, in any app. Then press Option and Space.",
     visual: <DefaultShortcut size="lg" />,
   },
   {

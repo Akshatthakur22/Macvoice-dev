@@ -14,7 +14,7 @@ Voice notes are convenient to send and annoying to receive. Dictating gives you 
 
 1. Open the **WhatsApp desktop app** or **WhatsApp Web**.
 2. Click into the message box.
-3. Start your dictation tool (Apple Dictation: Microphone key or your shortcut; [MacVoice](/): Control + Option + Space).
+3. Start your dictation tool (Apple Dictation: Microphone key or your shortcut; [MacVoice](/): Option + Space).
 4. Speak the message. Stop. Read it. Press Return to send.
 
 ## The "new line" problem

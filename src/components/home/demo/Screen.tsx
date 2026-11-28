@@ -76,7 +76,7 @@ function SpeechPill({ frame, className }: { frame: Frame; className?: string }) 
           “{frame.say}”
         </span>
       ) : (
-        <span className="text-white/60">Press ⌃⌥Space and talk</span>
+        <span className="text-white/60">Press ⌥Space and talk</span>
       )}
     </div>
   );

@@ -5,7 +5,7 @@ published: "2026-11-18"
 category: "productivity"
 primaryKeyword: "voice typing workflow"
 tldr: "Use voice for anything longer than a sentence (email replies, Slack explanations, document drafts, AI prompts, notes) and the keyboard for short edits, navigation and code. Keep one global dictation shortcut, teach the tool your names, and batch similar tasks. Most people end up dictating the majority of their prose."
-faq: [{"q":"Should I dictate everything?","a":"No. Dictate longer prose; type short replies, edits and anything with lots of symbols. Mixing both is fastest."},{"q":"What’s the best shortcut for dictation?","a":"One you can press with one hand without looking, that no other app uses. MacVoice uses Control + Option + Space by default."}]
+faq: [{"q":"Should I dictate everything?","a":"No. Dictate longer prose; type short replies, edits and anything with lots of symbols. Mixing both is fastest."},{"q":"What’s the best shortcut for dictation?","a":"One you can press with one hand without looking, that no other app uses. MacVoice uses Option + Space by default."}]
 ---
 
 What does a day of voice typing actually look like? Here's a realistic routine that mixes voice and keyboard, with the reasoning behind each choice.
@@ -58,7 +58,7 @@ That's roughly 3,000 words of prose. At around 40 words per minute typed, that's
 
 ## Setup that makes it smooth
 
-1. **One global shortcut** for every app. [MacVoice](/) uses Control + Option + Space, and you press it again to stop.
+1. **One global shortcut** for every app. [MacVoice](/) uses Option + Space, and you press it again to stop.
 2. **Custom words** for names, products, jargon.
 3. **Replacements** for signature, email, links.
 4. **A good mic** if you're not alone ([mic guide](/blog/best-microphone-for-dictation)).

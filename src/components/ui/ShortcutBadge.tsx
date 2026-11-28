@@ -10,7 +10,7 @@ interface ShortcutBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 /** Legacy API kept for docs/blog pages; renders the shared keycap. */
 export function ShortcutBadge({ keys, display, size = "md", className, ...props }: ShortcutBadgeProps) {
-  const keyList = keys || (display ? [display] : ["⌃", "⌥", "Space"]);
+  const keyList = keys || (display ? [display] : ["⌥", "Space"]);
   return (
     <span className={cn("inline-flex items-center gap-1 align-middle", className)} {...props}>
       {keyList.map((k, idx) => (

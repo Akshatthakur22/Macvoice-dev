@@ -35,7 +35,7 @@ You can choose the language from the menu above the microphone.
 
 **Apple Dictation** works in Google Docs in any browser: click into the document and press your Dictation shortcut. See [how to use dictation on Mac](/blog/how-to-use-dictation-on-mac).
 
-**A dictation app** gives you the same tool everywhere: Docs, Slack, email. With [MacVoice](/) you click into the document, press Control + Option + Space and talk. Text appears at the cursor, fillers are removed, and "bullet point" starts a list item. Because MacVoice types as keyboard input, Google Docs treats it exactly like typing, including in Safari and Arc.
+**A dictation app** gives you the same tool everywhere: Docs, Slack, email. With [MacVoice](/) you click into the document, press Option + Space and talk. Text appears at the cursor, fillers are removed, and "bullet point" starts a list item. Because MacVoice types as keyboard input, Google Docs treats it exactly like typing, including in Safari and Arc.
 
 | | Google Docs voice typing | Apple Dictation | MacVoice |
 |---|---|---|---|
