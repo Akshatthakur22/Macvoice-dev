@@ -4,12 +4,13 @@ import { Container } from "@/components/ui/Container";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { Button } from "@/components/ui/Button";
 import { SetupSteps } from "@/components/support/SetupSteps";
+import { BrewInstall } from "@/components/support/BrewInstall";
 import { ShareMacVoice } from "@/components/support/ShareMacVoice";
 import { SUPPORTER_PERKS } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Thank you for backing MacVoice",
-  description: "Thank you for supporting MacVoice. Download it and set up in under a minute.",
+  description: "Thank you for supporting MacVoice. Install it with one Homebrew command and set up in under a minute.",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -22,14 +23,17 @@ export default function SuccessPage() {
           <AppIcon className="h-16 w-16 rounded-[18px] shadow-e3" label="MacVoice app icon" />
           <h1 className="text-h2 mt-6 text-balance">
             <span className="text-ink">Thank you.</span>{" "}
-            <span className="text-ink-3 sm:block">You&apos;re an early supporter.</span>
+            <span className="text-ink-3 sm:block">The coffee is much appreciated.</span>
           </h1>
           <p className="text-body-lg mt-4 max-w-[560px] text-ink-2">
             Your contribution goes straight into making MacVoice better. Your receipt is on its way from Polar.
           </p>
-          <div className="mt-8">
-            <Button href="/download" size="lg" arrow>
-              Download MacVoice
+          <div className="mt-8 w-full max-w-[640px]">
+            <BrewInstall variant="terminal" />
+          </div>
+          <div className="mt-6">
+            <Button href="/download" variant="secondary" size="lg" arrow>
+              Step-by-step install
             </Button>
           </div>
         </div>

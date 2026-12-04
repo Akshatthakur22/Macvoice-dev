@@ -1,11 +1,13 @@
 ---
 title: "Why Dictation Gets Names and Jargon Wrong (and How to Fix It)"
-description: "Speech recognition turns names, brands and technical terms into the wrong words. Here's why it happens and five ways to fix it, from custom vocabulary to how you speak."
+seoTitle: "Why Dictation Gets Names Wrong (and How to Fix It)"
+description: "Why speech recognition turns names, brands and jargon into the wrong words, and five ways to fix it, from custom vocabulary to how you speak."
 published: "2026-11-18"
 category: "how-speech-to-text-works"
 primaryKeyword: "dictation names wrong"
 tldr: "Speech engines pick the most likely words based on what they learned from huge amounts of common speech, so rare names and jargon get swapped for common words that sound similar. Fix it with custom vocabulary (Voice Control Vocabulary or a dictation app’s custom words), replacements for repeat mistakes, the right regional language, and giving more context when you speak."
-faq: [{"q":"Why does dictation spell my name wrong every time?","a":"If your name is rare in the model’s training data, a more common similar-sounding word wins. Adding it to a custom vocabulary list tells the recogniser to prefer your spelling."},{"q":"Do custom words work for acronyms?","a":"Yes, add them as you want them written (for example ‘API’ or ‘SQL’). Replacements can turn a spoken phrase into an exact acronym."}]
+faq: [{"q": "Why does dictation spell my name wrong every time?", "a": "If your name is rare in the model’s training data, a more common similar-sounding word wins. Adding it to a custom vocabulary list tells the recogniser to prefer your spelling."}, {"q": "Do custom words work for acronyms?", "a": "Yes, add them as you want them written (for example ‘API’ or ‘SQL’). Replacements can turn a spoken phrase into an exact acronym."}]
+callout: "accuracy"
 ---
 
 Dictation handles "please send the report" perfectly and then writes your colleague Saoirse as "Sir Shah". It's not you. It's how speech models work.

@@ -1,11 +1,12 @@
 ---
 title: "12 Ways to Make Speech-to-Text More Accurate"
-description: "Practical tips to cut dictation errors: microphone placement, how to speak, pauses, vocabulary, language settings and editing habits. Works with any dictation tool."
+description: "Practical tips to cut dictation errors: mic placement, how to speak, pauses, custom vocabulary and language settings. Works with any speech-to-text tool."
 published: "2026-11-18"
 category: "how-speech-to-text-works"
 primaryKeyword: "improve speech to text accuracy"
 tldr: "The biggest accuracy gains come from a closer microphone and a quieter room, speaking in complete phrases at a natural pace, pausing between sentences rather than inside them, adding names and jargon as custom words, and picking the regional language that matches your accent."
-faq: [{"q":"Should I speak slowly for dictation?","a":"No. Speak at a normal, steady pace. Very slow, word-by-word speech removes the context speech models rely on."},{"q":"Does a better microphone really help?","a":"Yes, especially in noisy rooms. Distance matters most: a mic close to your mouth captures your voice over the background."}]
+faq: [{"q": "Should I speak slowly for dictation?", "a": "No. Speak at a normal, steady pace. Very slow, word-by-word speech removes the context speech models rely on."}, {"q": "Does a better microphone really help?", "a": "Yes, especially in noisy rooms. Distance matters most: a mic close to your mouth captures your voice over the background."}]
+callout: "accuracy"
 ---
 
 Most dictation errors aren't the software's fault alone: they come from audio, habits and settings you can change in minutes.

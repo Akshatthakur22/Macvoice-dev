@@ -1,18 +1,18 @@
 /**
- * MacVoice is free. People who love it can back it with a one-time
- * contribution. Single source of truth for amounts and perks, used by the
- * site UI and validated again by /api/checkout.
+ * MacVoice is free. People who love it can "buy me a coffee": a one-time
+ * contribution paid through Polar. Single source of truth for amounts and
+ * perks, used by the site UI and validated again by /api/checkout.
  *
- * Keep the paid floor at $3: below that, payment fees take most of it.
+ * Keep the paid floor at $3 (one coffee): below that, payment fees take most of it.
  */
 export const SUPPORT_MIN_USD = 3;
 export const SUPPORT_MAX_USD = 500;
-export const SUPPORT_SUGGESTED_USD = 9;
-export const SUPPORT_TIERS: { usd: number; label: string }[] = [
-  { usd: 5, label: "Thanks" },
-  { usd: 9, label: "Early supporter" },
-  { usd: 19, label: "Patron" },
-];
+
+/** One coffee. Contributions are a whole number of coffees. */
+export const COFFEE_USD = 3;
+export const COFFEE_CHOICES = [1, 3, 5];
+export const SUGGESTED_COFFEES = 3;
+export const MAX_COFFEES = Math.floor(SUPPORT_MAX_USD / COFFEE_USD);
 
 /** What supporters get. Every line here must stay true. */
 export const SUPPORTER_PERKS = [

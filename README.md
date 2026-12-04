@@ -28,7 +28,7 @@ Existing dictation tools are frustrating:
 - **Built-in Apple Dictation** writes down every vocal hesitation ("um", "uh"), has no chat safety, and frequently drops letters in developer editors.
 - **Heavy local AI tools** bundle gigabytes of models, eat up 1.5 GB of RAM, and heat up your laptop.
 
-**MacVoice solves all of this.** It is a pure native Swift utility (784 KB DMG, ~60 MB RAM) that collaborates directly with macOS WindowServer at the hardware level.
+**MacVoice solves all of this.** It is a pure native Swift utility (under 1 MB, ~60 MB RAM) that collaborates directly with macOS WindowServer at the hardware level.
 
 ---
 
@@ -84,10 +84,10 @@ Switch seamlessly with a single click:
 
 ## 🚀 30-Second Quickstart
 
-1. **Download:** Grab `MacVoice.dmg` (784 KB) from your [purchase confirmation page](https://macvoice.akshatt.in/#pricing).
-2. **Install:** Double-click and drag **MacVoice.app** into your `/Applications` folder.
+1. **Install:** Run `brew install --cask akshatthakur22/tap/mac-voice` in Terminal. Homebrew puts **MacVoice.app** in `/Applications`. ([Install guide](https://macvoice.akshatt.in/download))
+2. **Open:** Launch MacVoice from Applications or Spotlight.
 3. **Grant Permissions:** Approve standard macOS prompts for **Microphone** (to transcribe audio locally) and **Accessibility** (to type simulated keystrokes into other apps).
-4. **Speak:** Click into any text field in VS Code, Slack, Word, or Safari, press <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>Space</kbd>, and begin speaking!
+4. **Speak:** Click into any text field in VS Code, Slack, Word, or Safari, press <kbd>Option</kbd> + <kbd>Space</kbd>, and begin speaking!
 
 ---
 
@@ -97,7 +97,8 @@ This repository powers the official marketing and checkout platform for MacVoice
 
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** Tailwind CSS v4 + Apple Pure White Design System (`#FFFFFF`, `#F5F5F7`, `#E8E8ED`, `#0071E3`)
-- **Checkout & Licensing:** Polar payment integration verifying server-side webhooks and issuing tamper-proof HMAC-SHA256 download tokens for `MacVoice.dmg`
+- **Install:** Homebrew only (`akshatthakur22/tap/mac-voice`); MacVoice is free, every feature
+- **Support:** "Buy me a coffee" one-time contributions ($3 a coffee) through Polar checkout and webhooks
 - **Interactive Simulators:** Dual-window macOS simulator with real-time text streaming and native control window
 
 ### Local Development

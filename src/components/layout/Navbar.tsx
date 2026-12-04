@@ -22,7 +22,7 @@ export function Navbar() {
       href="/download"
       className="inline-flex h-9 items-center rounded-full bg-accent px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-accent-hover"
     >
-      Download free
+      Install free
     </Link>
   );
 

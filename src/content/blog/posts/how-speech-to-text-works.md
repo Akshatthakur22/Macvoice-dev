@@ -1,12 +1,20 @@
 ---
-title: "How Speech-to-Text Works, Explained Simply"
-description: "What happens between you speaking and words appearing on screen: audio, neural speech models, punctuation and cleanup, explained without jargon, plus why accuracy varies."
+title: "What Is Speech-to-Text? How It Works, Explained Simply"
+description: "What speech-to-text is and what happens between you speaking and words appearing: audio, neural speech models, punctuation and cleanup, without jargon."
 published: "2026-11-18"
+updated: "2026-12-04"
 category: "how-speech-to-text-works"
-primaryKeyword: "how does speech to text work"
-tldr: "Speech-to-text records your voice as audio, slices it into tiny frames, and feeds them to a neural network trained on huge amounts of speech. The model predicts the most likely words, adds punctuation and capitals, and an app can then clean up fillers before typing the text. This can happen on your device or on a company’s servers."
-faq: [{"q":"Is speech-to-text the same as voice recognition?","a":"Not quite. Speech recognition (speech-to-text) works out what was said. Voice recognition (speaker recognition) works out who said it."},{"q":"Why is speech-to-text better than it used to be?","a":"Modern systems use large neural networks trained on vast amounts of speech, replacing older statistical systems. They handle accents, noise and natural speech much better."}]
+primaryKeyword: "what is speech to text"
+tldr: "Speech-to-text (speech recognition) is technology that turns spoken words into written text. It records your voice, slices the audio into tiny frames, and a neural network trained on huge amounts of speech predicts the most likely words, then adds punctuation and capitals. It runs either on your device or on a company’s servers."
+faq: [{"q": "Is speech-to-text the same as voice recognition?", "a": "Not quite. Speech recognition (speech-to-text) works out what was said. Voice recognition (speaker recognition) works out who said it."}, {"q": "Why is speech-to-text better than it used to be?", "a": "Modern systems use large neural networks trained on vast amounts of speech, replacing older statistical systems. They handle accents, noise and natural speech much better."}, {"q": "What is speech to text used for?", "a": "Dictation (writing by voice in any app), transcribing recordings like meetings and interviews, live captions, voice assistants, and accessibility for people who can’t comfortably type."}]
+callout: "privacy"
 ---
+
+## What is speech to text?
+
+**Speech-to-text** (also called speech recognition or ASR, automatic speech recognition) is software that converts spoken words into written text. You use it when you dictate a message, turn on live captions, or get a transcript of a meeting. It's different from *voice recognition*, which identifies **who** is speaking ([dictation vs transcription vs speech-to-text](/blog/dictation-vs-transcription)).
+
+## How speech-to-text works
 
 You say a sentence; a second later it's text. Here's what happens in between, in five steps.
 
@@ -38,6 +46,8 @@ Most modern engines add punctuation and capital letters themselves, using words 
 ## 5. Getting text into your app
 
 Finally the text has to reach the app you're writing in: by pasting, by accessibility APIs, or by sending keyboard input. That choice affects your clipboard and whether it works where paste is blocked ([the three methods](/blog/dictation-without-clipboard-mac)).
+
+<!-- macvoice -->
 
 ## Where does this happen?
 

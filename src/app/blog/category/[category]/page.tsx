@@ -7,8 +7,9 @@ import { Container } from "@/components/ui/Container";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { categories, getCategory } from "@/content/blog/categories";
 import { getPostsByCategory, formatDate } from "@/lib/blog";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 
-const BASE = "https://macvoice.akshatt.in";
+const BASE = SITE_URL;
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.slug }));
@@ -18,13 +19,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/category/[ca
   const { category } = await params;
   const c = getCategory(category);
   if (!c) return {};
-  const url = `${BASE}/blog/category/${c.slug}`;
-  return {
-    title: `${c.name}: Guides & How-Tos`,
+  return pageMetadata({
+    title: `Blog: ${c.name}`,
     description: c.description,
-    alternates: { canonical: url },
-    openGraph: { title: `${c.name} | MacVoice Blog`, description: c.description, url },
-  };
+    path: `/blog/category/${c.slug}`,
+    socialTitle: `${c.name} | MacVoice Blog`,
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/blog/category/[category]">) {

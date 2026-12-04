@@ -3,8 +3,8 @@ import { DefaultShortcut } from "@/components/ui/Keycap";
 
 const STEPS = [
   {
-    title: "Open the download",
-    body: "Open MacVoice.dmg and drag MacVoice into your Applications folder. Installed with Homebrew? MacVoice is already in Applications.",
+    title: "Run one command",
+    body: "Open Terminal (Command + Space, type “Terminal”), paste the Homebrew command and press Return. MacVoice lands in Applications.",
   },
   {
     title: "Allow two permissions",
@@ -17,7 +17,7 @@ const STEPS = [
   },
 ];
 
-/** The three steps from download to first dictated sentence. */
+/** The three steps from install to first dictated sentence. */
 export function SetupSteps() {
   return (
     <ol className="grid gap-3 sm:grid-cols-3">

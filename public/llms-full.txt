@@ -25,7 +25,7 @@ MacVoice is a native Swift menu bar app (under 1 MB) made by independent develop
 - Saved data: settings, custom words and replacements, in local macOS preferences.
 
 ## Pricing
-- Free: every feature, no account, no trial, no subscription, on any number of Macs. Optional one-time contributions (from $3) fund development; contributions have a 14-day refund.
+- Free: every feature, no account, no trial, no subscription, on any number of Macs. Optional one-time "buy me a coffee" contributions ($3 a coffee, through Polar) fund development; contributions have a 14-day refund.
 
 ## Requirements
 - macOS 26 (Tahoe) or later. Built for Apple Silicon Macs.
@@ -47,7 +47,7 @@ MacVoice is a native Swift menu bar app (under 1 MB) made by independent develop
 - Footprint: native Swift, no Electron, no Python, no bundled model; app download under 1 MB.
 
 ## Install
-1. Download MacVoice.dmg (free) from https://macvoice.akshatt.in/download and drag MacVoice to Applications.
+1. Install with Homebrew: run `brew install --cask akshatthakur22/tap/mac-voice` in Terminal (guide: https://macvoice.akshatt.in/download). MacVoice lands in Applications.
 2. If macOS blocks the first launch: System Settings → Privacy & Security → Open Anyway (or run `xattr -cr /Applications/MacVoice.app`).
 3. Allow Microphone, then enable MacVoice under System Settings → Privacy & Security → Accessibility.
 4. Click into any text field, press Option + Space, speak; press again to stop.
@@ -83,20 +83,20 @@ MacVoice needs macOS 26 (Tahoe) or later, because it is built on Apple's new Spe
 ### Which languages does it support?
 MacVoice uses your Mac's system language if Apple's on-device engine supports it. English gets the full cleanup (fillers, apostrophes, spoken punctuation, 'scratch that'). Other supported languages are transcribed and capitalised, without the English-only cleanup rules.
 
-### Why is the download so small?
+### Why is MacVoice so small?
 MacVoice is a native Swift app (under 1 MB) that uses the speech engine already built into macOS instead of bundling its own AI model. If your Mac has never used on-device speech for your language, macOS downloads Apple's model once on first use.
 
 ### Can I change the keyboard shortcut?
 Yes. Open MacVoice Settings from the menu bar, go to the Shortcut tab, click the shortcut button and press any combination that includes Control, Option or Command. If another app already uses it, MacVoice keeps your previous shortcut.
 
 ### Is MacVoice really free?
-Yes. Every feature is free to download and use, with no account, no trial and no time limit, on as many of your Macs as you like.
+Yes. Every feature is free to install and use, with no account, no trial and no time limit, on as many of your Macs as you like.
 
 ### Will it stay free?
 Everything MacVoice does today stays free. If paid Pro features are ever added, they'll be new features, and early supporters get them free.
 
 ### What do supporters get?
-Any future MacVoice Pro features free, early builds before public release, and a direct line to the developer. Contributions are one-time, from $3, paid through Polar.
+Any future MacVoice Pro features free, early builds before public release, and a direct line to the developer. Coffees are one-time, $3 each, paid through Polar.
 
 ### Can I get a refund on a contribution?
 Yes, within 14 days, no questions asked. Email akshatthakur22@gmail.com with your receipt.
@@ -104,7 +104,7 @@ Yes, within 14 days, no questions asked. Email akshatthakur22@gmail.com with you
 ## Contact
 - Website: https://macvoice.akshatt.in
 - Pricing (free; optional contributions): https://macvoice.akshatt.in/pricing
-- Download: https://macvoice.akshatt.in/download
+- Install (Homebrew): https://macvoice.akshatt.in/download
 - Guide: https://macvoice.akshatt.in/docs
 - Blog: https://macvoice.akshatt.in/blog
 - Maker: Akshat Thakur (https://akshatt.in, https://github.com/Akshatthakur22)

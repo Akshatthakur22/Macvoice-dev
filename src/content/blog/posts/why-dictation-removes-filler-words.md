@@ -1,11 +1,13 @@
 ---
 title: "Um, Uh, Like: Why Dictation Types Filler Words and How to Remove Them"
-description: "Why Apple Dictation and other tools type “um” and “uh”, which tools remove filler words automatically, and how filler removal works without changing what you meant."
+seoTitle: "Why Dictation Types Um and Uh (and How to Remove Them)"
+description: "Why Apple Dictation and other tools type “um” and “uh”, which apps remove filler words automatically, and how it works without changing what you meant."
 published: "2026-11-18"
 category: "how-speech-to-text-works"
 primaryKeyword: "remove filler words dictation"
 tldr: "Speech engines are built to transcribe what you said, so many type hesitations like “um” and “uh”, and accidental repeats like “the the”. Some dictation apps clean these up automatically: cloud apps usually use an AI rewrite, while MacVoice uses instant on-device rules that remove fillers and stutters without changing your words."
-faq: [{"q":"Does Apple Dictation remove um and uh?","a":"Apple Dictation doesn’t offer a filler-removal setting. Dedicated dictation apps can remove them."},{"q":"Will filler removal delete words I meant to say?","a":"Good filler removal is conservative. MacVoice only removes hesitation sounds (um, uh, erm) and accidental repeats of short words like ‘the the’, and keeps deliberate repeats like ‘really really’."}]
+faq: [{"q": "Does Apple Dictation remove um and uh?", "a": "Apple Dictation doesn’t offer a filler-removal setting. Dedicated dictation apps can remove them."}, {"q": "Will filler removal delete words I meant to say?", "a": "Good filler removal is conservative. MacVoice only removes hesitation sounds (um, uh, erm) and accidental repeats of short words like ‘the the’, and keeps deliberate repeats like ‘really really’."}]
+callout: "apple-dictation"
 ---
 
 Nobody speaks the way they write. We hesitate, restart and repeat ourselves. A transcript that keeps all of that looks messy, which is the main reason people give up on dictation.

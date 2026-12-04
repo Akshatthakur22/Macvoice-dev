@@ -3,21 +3,14 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use & Contributions",
   description:
-    "MacVoice's license terms: free to use on any number of your Macs, plus how optional one-time contributions and refunds work.",
-  alternates: {
-    canonical: "https://macvoice.akshatt.in/terms",
-  },
-  openGraph: {
-    title: "Terms of Use & Contributions — MacVoice",
-    description:
-      "MacVoice is free to use, including at work, on any number of your Macs. Optional contributions come with a 14-day refund.",
-    url: "https://macvoice.akshatt.in/terms",
-  },
-};
+    "MacVoice is free to use, including at work, on any number of your Macs. How optional one-time coffees (paid through Polar) and 14-day refunds work.",
+  path: "/terms",
+});
 
 const termsBreadcrumb = buildBreadcrumbSchema([
   { name: "Home", item: "https://macvoice.akshatt.in" },

@@ -2,23 +2,32 @@ import React from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Check, AlertCircle, Info, Laptop } from "lucide-react";
+import Link from "next/link";
+import { Check, X, AlertCircle, Info, Laptop } from "lucide-react";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Compatibility Matrix & Tested Apps",
+export const metadata: Metadata = pageMetadata({
+  title: "Compatibility: macOS 26, Apple Silicon M1–M4 & Apps",
   description:
-    "Review tested application compatibility, macOS version requirements, and keyboard-event insertion behavior across Mac apps.",
-  alternates: {
-    canonical: "https://macvoice.akshatt.in/compatibility",
-  },
-  openGraph: {
-    title: "Compatibility Matrix — MacVoice",
-    description:
-      "Tested across VS Code, Slack, Cursor, Safari, Chrome, Obsidian, Terminal, and more.",
-    url: "https://macvoice.akshatt.in/compatibility",
-  },
-};
+    "MacVoice runs on Apple Silicon Macs (M1, M2, M3, M4 and newer) with macOS 26 Tahoe, and types into Slack, VS Code, Terminal, browsers and more.",
+  path: "/compatibility",
+});
+
+const CHIPS = [
+  { chip: "Apple M1", includes: "M1, M1 Pro, M1 Max, M1 Ultra", ok: true },
+  { chip: "Apple M2", includes: "M2, M2 Pro, M2 Max, M2 Ultra", ok: true },
+  { chip: "Apple M3", includes: "M3, M3 Pro, M3 Max, M3 Ultra", ok: true },
+  { chip: "Apple M4", includes: "M4, M4 Pro, M4 Max", ok: true },
+  { chip: "Newer Apple silicon", includes: "Any later M-series chip running macOS 26", ok: true },
+  { chip: "Intel", includes: "Any Intel Mac, even on macOS 26", ok: false },
+];
+
+const MACOS = [
+  { version: "macOS 26 Tahoe and later", ok: true, note: "Required: MacVoice is built on Apple’s SpeechAnalyzer engine, which first shipped here." },
+  { version: "macOS 15 Sequoia", ok: false, note: "SpeechAnalyzer isn’t available. Use Apple Dictation, or a Whisper-based app." },
+  { version: "macOS 14 Sonoma and earlier", ok: false, note: "Not supported, for the same reason." },
+];
 
 const compatibilityBreadcrumb = buildBreadcrumbSchema([
   { name: "Home", item: "https://macvoice.akshatt.in" },
@@ -98,6 +107,74 @@ export default function CompatibilityPage() {
                 <span>SDK: macOS 26+</span>
               </div>
             </div>
+          </div>
+
+          {/* Mac & macOS support */}
+          <div id="macs" className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <h2 className="text-xl font-bold text-[#1D1D1F] mb-4">Which Macs work</h2>
+              <div className="overflow-x-auto rounded-2xl border border-[#E8E8ED] bg-[#FFFFFF] shadow-sm">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-[#E8E8ED] bg-[#F5F5F7] text-[#6E6E73] font-semibold text-xs uppercase tracking-wider">
+                      <th className="py-3 px-4">Chip</th>
+                      <th className="py-3 px-4">MacVoice</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8E8ED]">
+                    {CHIPS.map((r) => (
+                      <tr key={r.chip}>
+                        <td className="py-3 px-4">
+                          <span className="font-semibold text-[#1D1D1F]">{r.chip}</span>
+                          <span className="block text-[11px] text-[#6E6E73]">{r.includes}</span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${r.ok ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-[#F5F5F7] text-[#6E6E73] border-[#E8E8ED]"}`}>
+                            {r.ok ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                            {r.ok ? "Supported" : "Not supported"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold text-[#1D1D1F] mb-4">Which macOS versions</h2>
+              <div className="overflow-x-auto rounded-2xl border border-[#E8E8ED] bg-[#FFFFFF] shadow-sm">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-[#E8E8ED] bg-[#F5F5F7] text-[#6E6E73] font-semibold text-xs uppercase tracking-wider">
+                      <th className="py-3 px-4">macOS</th>
+                      <th className="py-3 px-4">MacVoice</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8E8ED]">
+                    {MACOS.map((r) => (
+                      <tr key={r.version}>
+                        <td className="py-3 px-4">
+                          <span className="font-semibold text-[#1D1D1F]">{r.version}</span>
+                          <span className="block text-[11px] text-[#6E6E73]">{r.note}</span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${r.ok ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-[#F5F5F7] text-[#6E6E73] border-[#E8E8ED]"}`}>
+                            {r.ok ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                            {r.ok ? "Supported" : "Not supported"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p className="sm:col-span-2 text-xs text-[#6E6E73]">
+              <strong className="text-[#1D1D1F]">Check your Mac:</strong> Apple menu → <em>About This Mac</em> shows your
+              chip (for example &ldquo;Apple M2&rdquo;) and your macOS version. Ready? <Link href="/download" className="text-[#0071E3] hover:underline">Install MacVoice with one Homebrew command</Link>.
+            </p>
           </div>
 
           {/* Compatibility Table */}

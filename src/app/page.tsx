@@ -8,13 +8,14 @@ import { ComparisonTable } from "@/components/home/ComparisonTable";
 import { PricingSection } from "@/components/home/PricingSection";
 import { FAQSection } from "@/components/home/FAQSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { GuidesSection } from "@/components/home/GuidesSection";
 import { JsonLd, homePageSchema } from "@/components/seo/JsonLd";
 
 /**
  * Landing page, per the UI/UX playbook: Nav · Hero stage (3D MacBook; on
  * desktop, scrolling dives into its screen for the demo) · Live demo fallback · How it works
  * · Features · Compare · (Social proof: add once there are real, attributable
- * quotes) · Pricing · FAQ · Closing + footer.
+ * quotes) · Pricing · FAQ · Guides (internal links to top blog posts) · Closing + footer.
  */
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
       <ComparisonTable />
       <PricingSection />
       <FAQSection />
+      <GuidesSection />
       <FinalCTA />
     </main>
   );

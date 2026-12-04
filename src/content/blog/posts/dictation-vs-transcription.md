@@ -1,11 +1,12 @@
 ---
 title: "Dictation vs Transcription vs Speech-to-Text: What's the Difference?"
+seoTitle: "Dictation vs Transcription: What's the Difference?"
 description: "Dictation, transcription, speech-to-text, voice typing, voice recognition: what each term means, which tools do which, and which one you actually need."
 published: "2026-11-18"
 category: "how-speech-to-text-works"
 primaryKeyword: "dictation vs transcription"
 tldr: "Speech-to-text is the underlying technology. Dictation (or voice typing) is using it live to write: you talk and text appears where your cursor is. Transcription is converting recorded audio, such as a meeting, interview or podcast, into a text document afterwards. Different jobs, often different tools."
-faq: [{"q":"Can a dictation app transcribe a recording?","a":"Usually not. Dictation apps listen to your microphone live. To transcribe audio files, use a transcription tool."},{"q":"Is voice typing the same as dictation?","a":"Yes. Voice typing is just another name for dictation: speaking to type text."}]
+faq: [{"q": "Can a dictation app transcribe a recording?", "a": "Usually not. Dictation apps listen to your microphone live. To transcribe audio files, use a transcription tool."}, {"q": "Is voice typing the same as dictation?", "a": "Yes. Voice typing is just another name for dictation: speaking to type text."}]
 ---
 
 These words get used interchangeably, but they describe different jobs, and picking the wrong kind of tool is a common frustration.

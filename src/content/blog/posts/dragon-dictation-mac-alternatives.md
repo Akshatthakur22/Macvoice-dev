@@ -1,14 +1,31 @@
 ---
-title: "Dragon Dictation for Mac Alternatives (Dragon Was Discontinued)"
-description: "Dragon Professional for Mac was discontinued in 2018. Here are today's best Dragon alternatives on Mac: Apple Voice Control, Apple Dictation and modern dictation apps, and how they compare."
+title: "Mac Dictation vs Dragon: Best Dragon NaturallySpeaking Alternatives for Mac"
+seoTitle: "Mac Dictation vs Dragon (2026): Best Dragon Alternatives"
+description: "Dragon for Mac was discontinued in 2018. How Apple Dictation, Voice Control and modern apps compare with Dragon NaturallySpeaking, and what to use now."
 published: "2026-11-18"
+updated: "2026-12-04"
 category: "guides-and-comparisons"
-primaryKeyword: "dragon dictation mac alternative"
-tldr: "Nuance discontinued Dragon Professional Individual for Mac in 2018, and Dragon remains a Windows product. On a Mac today, Voice Control replaces Dragon’s hands-free computer control, Apple Dictation covers basic voice typing, and modern dictation apps (like MacVoice, Superwhisper or Wispr Flow) add cleanup, custom vocabulary and AI features, with no voice training needed."
-faq: [{"q":"Is Dragon available for Mac?","a":"Not anymore. Nuance discontinued Dragon Professional Individual for Mac in 2018. Dragon continues on Windows (Nuance is now part of Microsoft)."},{"q":"Do modern dictation apps need voice training like Dragon?","a":"No. Modern neural speech models work well out of the box. Custom vocabulary still helps with names and jargon."}]
+primaryKeyword: "mac dictation vs dragon"
+tldr: "Nuance discontinued Dragon for Mac in 2018; Dragon NaturallySpeaking lives on only for Windows. On a Mac today, Voice Control replaces Dragon’s hands-free control, Apple Dictation covers quick voice typing, and dictation apps like MacVoice add cleanup and custom words. None of them need voice training."
+faq: [{"q": "Is Dragon available for Mac?", "a": "Not anymore. Nuance discontinued Dragon Professional Individual for Mac in 2018. Dragon continues on Windows (Nuance is now part of Microsoft)."}, {"q": "Do modern dictation apps need voice training like Dragon?", "a": "No. Modern neural speech models work well out of the box. Custom vocabulary still helps with names and jargon."}, {"q": "Is Mac dictation as good as Dragon?", "a": "For everyday writing, modern Mac dictation is close enough that most people don’t miss Dragon, and it needs no voice training. Dragon still leads on deep command-and-control and specialised medical or legal vocabularies; on a Mac, Voice Control with custom vocabulary is the nearest match."}, {"q": "What is the best Dragon NaturallySpeaking alternative for Mac?", "a": "Voice Control (free, built in) for hands-free control and editing, plus a dictation app for long-form writing: Apple Dictation is free, and MacVoice adds filler removal, custom words and chat-safe line breaks on macOS 26."}]
+callout: "compare"
 ---
 
 For years, Dragon was *the* dictation software, and many Mac users relied on Dragon Dictate and later Dragon Professional for Mac. In **2018 Nuance discontinued Dragon for Mac**, focusing on Windows. (Nuance has since been acquired by Microsoft.) If you're still searching for "Dragon for Mac", here's what replaced it.
+
+## Mac dictation vs Dragon at a glance
+
+| | Dragon for Mac | Dragon (Windows) | Apple Dictation | Voice Control | MacVoice |
+|---|---|---|---|---|---|
+| Available on a Mac today | No, discontinued 2018 | Windows only | Built in | Built in | Free, macOS 26+ |
+| Voice training / profile | Profile setup | Profile setup | None | None | None |
+| Runs on your computer | Yes | Yes | On-device languages | Yes | Yes |
+| Hands-free clicking & menus | Yes | Yes | No | Yes | No |
+| Correct text by voice | Yes | Yes | Basic commands | Yes ("select…", "delete that") | "Scratch that" |
+| Custom vocabulary | Yes | Yes | No | Yes | Yes |
+| Removes "um" and "uh" | n/a | n/a | No | No | Yes |
+
+*Dragon facts are from Nuance's 2018 discontinuation notice and product pages; Mac features checked December 2026.*
 
 ## What Dragon users need
 
@@ -22,7 +39,7 @@ Dragon users usually relied on three things:
 
 Dragon asked you to train it on your voice. Modern neural speech models are trained on enormous amounts of speech and **work well immediately**. You still benefit from adding names and jargon ([custom words](/blog/add-custom-words-mac-dictation)).
 
-## Alternatives by need
+## Dragon NaturallySpeaking alternatives on Mac, by need
 
 | Dragon feature | Mac replacement |
 |---|---|
@@ -47,6 +64,8 @@ Quick voice typing anywhere, often on-device ([guide](/blog/how-to-use-dictation
 - **Superwhisper / VoiceInk** (local Whisper models): flexible, more languages.
 
 Full comparison: [best dictation apps for Mac](/blog/best-dictation-apps-for-mac).
+
+<!-- macvoice -->
 
 ## A Dragon-like setup on Mac
 

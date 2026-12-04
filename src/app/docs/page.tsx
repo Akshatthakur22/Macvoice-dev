@@ -15,21 +15,14 @@ import {
   LifeBuoy,
 } from "lucide-react";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "MacVoice Guide: Setup, Voice Commands & Troubleshooting",
   description:
-    "How to install MacVoice, allow permissions, use voice commands (new line, bullet point, scratch that), add custom words, change the shortcut, and fix common problems.",
-  alternates: {
-    canonical: "https://macvoice.akshatt.in/docs",
-  },
-  openGraph: {
-    title: "MacVoice Guide: Setup, Voice Commands & Troubleshooting",
-    description:
-      "Everything you need to set up and get the most out of MacVoice on your Mac.",
-    url: "https://macvoice.akshatt.in/docs",
-  },
-};
+    "Install MacVoice with Homebrew, allow two permissions, use voice commands like new line and scratch that, add custom words, and fix common problems.",
+  path: "/docs",
+});
 
 const docsBreadcrumb = buildBreadcrumbSchema([
   { name: "Home", item: "https://macvoice.akshatt.in" },
@@ -46,14 +39,14 @@ const docsHowToSchema = {
   step: [
     {
       "@type": "HowToStep",
-      name: "Download MacVoice",
-      text: "Download MacVoice.dmg (under 1 MB) for free from macvoice.akshatt.in/download, or run 'brew install --cask akshatthakur22/tap/mac-voice'.",
+      name: "Install with Homebrew",
+      text: "Open Terminal and run 'brew install --cask akshatthakur22/tap/mac-voice'. Homebrew downloads MacVoice (under 1 MB) and moves it into the Applications folder.",
       position: 1,
     },
     {
       "@type": "HowToStep",
-      name: "Install to Applications",
-      text: "Open MacVoice.dmg and drag MacVoice into the Applications folder, then launch it from Applications, not from inside the disk image. Homebrew installs skip this step.",
+      name: "Open MacVoice",
+      text: "Open MacVoice from Applications or Spotlight. A microphone icon labelled MacVoice appears in the menu bar.",
       position: 2,
     },
     {
@@ -132,10 +125,7 @@ export default function DocsPage() {
             <DocHeading icon={BookOpen}>1. Install & start</DocHeading>
             <ol className="list-decimal list-inside space-y-3 pl-2 text-[#6E6E73]">
               <li>
-                Download <code className={code}>MacVoice.dmg</code> for free from the <a href="/download" className="text-[#0071E3] hover:underline">download page</a>, or install it with Homebrew: <code className={code}>brew install --cask akshatthakur22/tap/mac-voice</code>.
-              </li>
-              <li>
-                If you used the DMG, open it and drag <strong>MacVoice</strong> onto the <strong>Applications</strong> shortcut (don&apos;t run it from inside the disk image). Homebrew already installs it into Applications.
+                Open Terminal and run <code className={code}>brew install --cask akshatthakur22/tap/mac-voice</code>. Homebrew puts MacVoice in your <strong>Applications</strong> folder. No Homebrew yet? The <a href="/download" className="text-[#0071E3] hover:underline">install page</a> shows the one-line setup from brew.sh.
               </li>
               <li>
                 Open MacVoice from Applications or Spotlight. A microphone icon labelled <strong>MacVoice</strong> appears in your menu bar. Click it → <strong>MacVoice Settings…</strong> to open the MacVoice window any time.

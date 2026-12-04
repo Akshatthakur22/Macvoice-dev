@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/Button";
 import { DefaultShortcut } from "@/components/ui/Keycap";
 import { TrustLine } from "@/components/ui/TrustLine";
 import { Waveform } from "@/components/ui/Waveform";
+import { BrewInstall } from "@/components/support/BrewInstall";
 
 /** Hero copy. Rendered inside <Stage>, above the MacBook. */
 export function Hero() {
   return (
     <Container className="flex flex-col items-center pt-14 text-center sm:pt-20 lg:pt-20">
+      <p className="text-eyebrow mb-5 text-ink-2">Free offline dictation for Mac</p>
       <h1 className="text-display text-balance">
         <span className="block text-ink">
           Talk
@@ -38,7 +40,7 @@ export function Hero() {
 
       <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
         <Button href="/download" size="lg" arrow className="w-full sm:w-auto">
-          Download free
+          Install free
         </Button>
         <Button href="#demo" variant="secondary" size="lg" className="w-full sm:w-auto">
           Watch it type
@@ -46,7 +48,9 @@ export function Hero() {
         </Button>
       </div>
 
-      <p className="mt-5 text-[15px]">
+      <BrewInstall className="mt-5 w-full max-w-[580px]" />
+
+      <p className="mt-4 text-[15px]">
         <span className="font-semibold text-ink">Free, every feature.</span>{" "}
         <span className="text-ink-2">No trial, no subscription.</span>
       </p>

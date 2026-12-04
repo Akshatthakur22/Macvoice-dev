@@ -1,11 +1,13 @@
 ---
 title: "Mac Dictation Auto-Punctuation: How It Works and How to Turn It Off"
+seoTitle: "Mac Dictation Auto-Punctuation: How to Turn It Off"
 description: "Why Mac dictation adds commas and periods by itself, why it sometimes gets them wrong, and how to switch auto-punctuation off or work with it."
 published: "2026-11-18"
 category: "mac-dictation"
 primaryKeyword: "mac dictation auto punctuation"
 tldr: "In supported languages, Mac Dictation automatically inserts commas, periods and question marks based on your words and pauses. To turn it off, go to System Settings → Keyboard → Dictation and switch off Auto-punctuation. You can still say punctuation out loud either way."
-faq: [{"q":"Why does dictation put periods in the wrong place?","a":"Auto-punctuation uses your pauses as a clue. Long pauses mid-sentence (while you think) can be read as the end of a sentence. Speaking in complete phrases helps."},{"q":"Can I keep auto-punctuation and still say commas?","a":"Yes. Spoken punctuation like ‘comma’ and ‘question mark’ works whether auto-punctuation is on or off."}]
+faq: [{"q": "Why does dictation put periods in the wrong place?", "a": "Auto-punctuation uses your pauses as a clue. Long pauses mid-sentence (while you think) can be read as the end of a sentence. Speaking in complete phrases helps."}, {"q": "Can I keep auto-punctuation and still say commas?", "a": "Yes. Spoken punctuation like ‘comma’ and ‘question mark’ works whether auto-punctuation is on or off."}]
+callout: "apple-dictation"
 ---
 
 Modern dictation doesn't make you say "comma" every few words. It listens to your phrasing and adds punctuation for you. Most of the time that's great; sometimes it's maddening. Here's what's going on.

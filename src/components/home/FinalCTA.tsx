@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { TrustLine } from "@/components/ui/TrustLine";
 import { Reveal } from "@/components/ui/Reveal";
+import { BrewInstall } from "@/components/support/BrewInstall";
 
 export function FinalCTA() {
   return (
@@ -17,9 +18,10 @@ export function FinalCTA() {
           </h2>
           <div className="mt-9 flex flex-col items-center">
             <Button href="/download" size="lg" arrow>
-              Download MacVoice free
+              Install MacVoice free
             </Button>
           </div>
+          <BrewInstall className="mt-5 w-full max-w-[580px]" />
           <TrustLine className="mt-4 justify-center" />
         </Reveal>
       </Container>

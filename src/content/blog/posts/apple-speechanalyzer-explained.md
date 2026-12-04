@@ -1,11 +1,14 @@
 ---
-title: "Apple SpeechAnalyzer Explained: macOS 26's New Speech Engine"
-description: "What Apple's SpeechAnalyzer and SpeechTranscriber are, what changed in macOS 26 and iOS 26, how it compares with Whisper, and what it means for dictation apps and your privacy."
+title: "Apple SpeechAnalyzer Explained: How macOS On-Device Dictation Works"
+seoTitle: "Apple SpeechAnalyzer Explained: On-Device Speech in macOS"
+description: "Apple SpeechAnalyzer is the on-device speech-to-text framework in macOS 26 and iOS 26: what it is, how it differs from SFSpeechRecognizer, and Whisper."
 published: "2026-11-18"
+updated: "2026-12-04"
 category: "how-speech-to-text-works"
 primaryKeyword: "apple speechanalyzer"
-tldr: "SpeechAnalyzer is Apple’s speech-to-text framework introduced at WWDC 2025 for iOS 26 and macOS 26. Its SpeechTranscriber module runs on-device, streams results while you talk, handles long-form audio, and uses system-managed models that aren’t bundled in each app. Independent tests found it fast and competitive with Whisper Small on English."
-faq: [{"q":"Does SpeechAnalyzer work offline?","a":"Yes. Transcription runs on-device once macOS has downloaded the model for your language. The model is managed by the system and shared between apps."},{"q":"Which apps use SpeechAnalyzer?","a":"Apple uses it in its own apps, and third-party apps can adopt it on iOS 26 and macOS 26. MacVoice uses SpeechAnalyzer for all of its dictation."}]
+tldr: "SpeechAnalyzer is Apple’s on-device speech-to-text framework, introduced at WWDC 2025 for macOS 26 and iOS 26. Its SpeechTranscriber module streams text while you talk, handles long-form audio, and uses system-managed models shared by every app. Independent tests found it fast and competitive with Whisper Small on English."
+faq: [{"q": "Does SpeechAnalyzer work offline?", "a": "Yes. Transcription runs on-device once macOS has downloaded the model for your language. The model is managed by the system and shared between apps."}, {"q": "Which apps use SpeechAnalyzer?", "a": "Apple uses it in its own apps, and third-party apps can adopt it on iOS 26 and macOS 26. MacVoice uses SpeechAnalyzer for all of its dictation."}]
+callout: "apple-dictation"
 ---
 
 At WWDC 2025 Apple introduced a new speech-to-text framework, **SpeechAnalyzer**, for iOS 26 and macOS 26 (Tahoe). It's the engine behind a new generation of on-device transcription and dictation, including [MacVoice](/).
@@ -22,6 +25,14 @@ SpeechAnalyzer is a framework developers use to turn audio into text. Its main m
 ## What changed from the old Speech framework
 
 Apple's older `SFSpeechRecognizer` API was built for short utterances, some languages needed Apple's servers, and on-device quality varied. SpeechAnalyzer is a redesign aimed at long, natural speech with on-device processing and better streaming results.
+
+| | SFSpeechRecognizer (older) | SpeechAnalyzer (macOS 26 / iOS 26) |
+|---|---|---|
+| Designed for | Short requests and commands | Long-form speech: dictation, meetings, lectures |
+| Where it runs | Apple's servers or on-device, depending on language | On-device |
+| Results while you talk | Partial results | Volatile results, then finalised text |
+| Speech model | Varies | Managed by the system, downloaded once per language |
+| Available from | iOS 10, macOS 10.15 | iOS 26, macOS 26 |
 
 ## How fast and accurate is it?
 
@@ -43,6 +54,8 @@ Before SpeechAnalyzer, Mac dictation apps had two choices: use Apple's built-in 
 
 - MacVoice uses SpeechTranscriber for recognition, passes your **custom words** to it as hints, and only types **finalised** text, so already-typed words never change.
 - It adds its own instant cleanup, voice commands and chat- and terminal-aware typing on top.
+
+<!-- macvoice -->
 
 ## Privacy
 

@@ -4,21 +4,14 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ShieldCheck, WifiOff, HardDrive, FileLock, KeyRound, Terminal } from "lucide-react";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Air-Gap Privacy Architecture & Security Audit",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy: How MacVoice Keeps Your Voice on Your Mac",
   description:
-    "MacVoice is built with zero cloud dependencies. Audio is processed strictly in local RAM and discarded immediately. Read our architectural privacy audit.",
-  alternates: {
-    canonical: "https://macvoice.akshatt.in/privacy",
-  },
-  openGraph: {
-    title: "Privacy & Air-Gap Architecture — MacVoice",
-    description:
-      "Zero cloud dependencies. 100% on-device speech processing in resident memory. Verify with otool and lsof.",
-    url: "https://macvoice.akshatt.in/privacy",
-  },
-};
+    "MacVoice turns speech into text on your Mac. No servers, no account, no analytics; audio stays in memory and is never saved. Verify it yourself.",
+  path: "/privacy",
+});
 
 const privacyBreadcrumb = buildBreadcrumbSchema([
   { name: "Home", item: "https://macvoice.akshatt.in" },

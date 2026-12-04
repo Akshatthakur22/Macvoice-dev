@@ -39,6 +39,12 @@ export const homeFaqs: FAQItem[] = [
     answer:
       "No. MacVoice never touches your clipboard, so whatever you copied stays exactly as it was.\n\nMany dictation apps put the text on your clipboard and press Cmd+V for you (some then restore your old clipboard). MacVoice sends the text as keyboard input instead, the same way a keyboard does.",
   },
+  {
+    group: "Privacy",
+    question: "Which Mac voice-to-text apps are best for secure, private dictation?",
+    answer:
+      "Ones that turn speech into text on your Mac, so your audio is never uploaded: MacVoice, Apple Dictation in on-device languages, and Whisper apps running local models. You can check any app by dictating with Wi-Fi off.\n\nMacVoice also has no account, no analytics and no history, keeps audio only in memory while you dictate, and never touches your clipboard.",
+  },
   // ---------------- The app ----------------
   {
     group: "The app",
@@ -96,15 +102,21 @@ export const homeFaqs: FAQItem[] = [
   },
   {
     group: "The app",
-    question: "Can I install MacVoice with Homebrew?",
+    question: "How do I install MacVoice?",
     answer:
-      "Yes. Run 'brew install --cask akshatthakur22/tap/mac-voice' in Terminal. It installs the same free app as the direct download, just without opening a DMG yourself.\n\nTo update later, run 'brew upgrade --cask mac-voice'. To remove it, 'brew uninstall --cask mac-voice'.",
+      "With one Homebrew command. Open Terminal, run 'brew install --cask akshatthakur22/tap/mac-voice', and MacVoice lands in your Applications folder. Open it, allow Microphone and Accessibility, and press Option + Space.\n\nNo Homebrew yet? Install it first from brew.sh. To update later, run 'brew upgrade --cask mac-voice'. To remove it, 'brew uninstall --cask mac-voice'.",
   },
   {
     group: "The app",
-    question: "Why is the download so small?",
+    question: "Why is MacVoice so small?",
     answer:
       "MacVoice uses the speech engine already built into macOS instead of bundling its own AI model, so the app is under 1 MB.\n\nIf your Mac has never used on-device speech for your language, macOS downloads Apple's model once on first use.",
+  },
+  {
+    group: "The app",
+    question: "How accurate is offline dictation on Mac?",
+    answer:
+      "MacVoice uses Apple's on-device SpeechAnalyzer engine, so its recognition is in the same family as Apple's own on-device dictation. In independent English tests, that engine was competitive with OpenAI's Whisper Small; large Whisper models can do better on difficult audio.\n\nThe biggest gains come from a microphone close to your mouth, a quiet room, and adding names and jargon as custom words.",
   },
   // ---------------- Pricing ----------------
   {
@@ -115,9 +127,15 @@ export const homeFaqs: FAQItem[] = [
   },
   {
     group: "Pricing",
+    question: "Is there an affordable on-device voice typing app for Mac?",
+    answer:
+      "Yes. MacVoice is free: on-device, every feature, no subscription. Apple Dictation is free too, but it doesn't remove fillers or learn your words. Paid apps with local models, like VoiceInk and Superwhisper, range from about $25 one-time to about $85 a year (checked November 2026).",
+  },
+  {
+    group: "Pricing",
     question: "Why is it free?",
     answer:
-      "MacVoice runs entirely on your Mac, so there are no servers to pay for each time you talk. I'd rather it reach everyone who types all day than sit behind a paywall.\n\nPeople who love it can back it with a one-time contribution, and that funds development.",
+      "MacVoice runs entirely on your Mac, so there are no servers to pay for each time you talk. I'd rather it reach everyone who types all day than sit behind a paywall.\n\nPeople who love it can buy me a coffee (a one-time contribution), and that funds development.",
   },
   {
     group: "Pricing",
@@ -129,7 +147,7 @@ export const homeFaqs: FAQItem[] = [
     group: "Pricing",
     question: "What do supporters get?",
     answer:
-      "Any future MacVoice Pro features free, early builds before public release, and a direct line to me. Contributions are one-time, from $3, paid through Polar.",
+      "Any future MacVoice Pro features free, early builds before public release, and a direct line to me. Coffees are one-time, $3 each, paid through Polar.",
   },
   {
     group: "Pricing",

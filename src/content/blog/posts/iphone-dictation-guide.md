@@ -1,18 +1,42 @@
 ---
-title: "iPhone Dictation: How to Use It, Commands and Tips"
-description: "Turn on dictation on iPhone, use the microphone key, add punctuation and emoji by voice, type while you dictate, and fix common problems."
+title: "How to Enable Dictation on iPhone: Dictation Button, Settings & Tips"
+seoTitle: "How to Enable Dictation on iPhone: Button & Settings"
+description: "Turn on iPhone dictation, find the dictation button, change dictation settings, add punctuation and emoji by voice, and fix a missing microphone key."
 published: "2026-11-18"
+updated: "2026-12-04"
 category: "guides-and-comparisons"
-primaryKeyword: "iphone dictation"
-tldr: "Turn on Dictation in Settings → General → Keyboard → Enable Dictation. In any text field, tap the microphone on the keyboard and talk; tap it again to stop. Dictation adds punctuation automatically in supported languages, you can say marks like “exclamation point”, insert emoji by saying “heart emoji”, and keep typing while it listens."
-faq: [{"q":"How do I turn off auto-punctuation on iPhone dictation?","a":"Go to Settings → General → Keyboard and turn off Auto-Punctuation."},{"q":"Why is the microphone missing from my iPhone keyboard?","a":"Dictation is probably turned off. Enable it in Settings → General → Keyboard → Enable Dictation, and check Screen Time content restrictions if it still doesn’t appear."}]
+primaryKeyword: "enable dictation iphone"
+tldr: "To enable dictation on iPhone, go to Settings → General → Keyboard and turn on Enable Dictation. Then tap the microphone (dictation) button on the keyboard in any text field and talk; tap it again to stop. Punctuation is added automatically in supported languages, and you can keep typing while it listens."
+faq: [{"q": "How do I turn off auto-punctuation on iPhone dictation?", "a": "Go to Settings → General → Keyboard and turn off Auto-Punctuation."}, {"q": "Why is the microphone missing from my iPhone keyboard?", "a": "Dictation is probably turned off. Enable it in Settings → General → Keyboard → Enable Dictation, and check Screen Time content restrictions if it still doesn’t appear."}, {"q": "What does “Enable Dictation” mean on iPhone?", "a": "It switches on the microphone key on your keyboard, so you can speak instead of type in any app. Depending on your iPhone and language, speech is processed on the device or sent to Apple. Turning it off removes the microphone key."}, {"q": "Where is the dictation button on iPhone?", "a": "It’s the microphone on the keyboard. On iPhones with Face ID it sits in the bottom-right corner below the keys; on iPhones with a Home button it’s next to the space bar."}]
 ---
 
 Dictation on iPhone is one of the most-used features nobody thinks about. A few tips make it far better.
 
-## Turn it on
+## How to enable dictation on iPhone
 
 **Settings → General → Keyboard → Enable Dictation.** Your iPhone may download language files.
+
+### What does "Enable Dictation" mean?
+
+It switches on the **microphone key** on your keyboard so you can speak instead of type, in any app that shows the keyboard. Depending on your iPhone model and language, your speech is processed on the device or sent to Apple ([privacy, below](#privacy)). Turning it off simply removes the microphone key.
+
+## Where is the dictation button on iPhone?
+
+The dictation button is the **microphone icon** on the keyboard:
+
+- **iPhones with Face ID:** bottom-right corner, below the keys.
+- **iPhones with a Home button:** next to the space bar.
+
+No microphone? Dictation is turned off, or blocked by Screen Time (see [fixes](#common-problems-and-fixes)).
+
+## iPhone dictation settings
+
+| Setting | Where | What it does |
+|---|---|---|
+| Enable Dictation | Settings → General → Keyboard | Shows the microphone key |
+| Auto-Punctuation | Settings → General → Keyboard | Adds commas, periods and question marks for you |
+| Dictation languages | Settings → General → Keyboard → Keyboards | Dictation follows the active keyboard's language |
+| Improve Siri & Dictation | Settings → Privacy & Security → Analytics & Improvements | Whether audio samples are shared with Apple |
 
 ## Use it
 

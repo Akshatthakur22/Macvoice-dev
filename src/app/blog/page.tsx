@@ -5,22 +5,19 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { SITE_URL, pageMetadata, publisherSchema } from "@/lib/seo";
 import { categories } from "@/content/blog/categories";
 import { getAllPosts, getPostsByCategory } from "@/lib/blog";
 
-const BASE = "https://macvoice.akshatt.in";
+const BASE = SITE_URL;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Dictation & Speech-to-Text Guides for Mac",
   description:
-    "Free, practical guides to dictation and voice typing on Mac: setup, commands, troubleshooting, privacy, speech-to-text explained, and honest app comparisons.",
-  alternates: { canonical: `${BASE}/blog` },
-  openGraph: {
-    title: "MacVoice Blog: Dictation & Speech-to-Text Guides",
-    description: "Practical guides to dictation and voice typing on Mac.",
-    url: `${BASE}/blog`,
-  },
-};
+    "Practical guides to dictation and voice typing on Mac: setup, commands, fixes, privacy and honest app comparisons, from the maker of MacVoice.",
+  path: "/blog",
+  socialTitle: "MacVoice Blog: Dictation & Speech-to-Text Guides",
+});
 
 export default function BlogIndexPage() {
   const total = getAllPosts().length;
@@ -34,7 +31,7 @@ export default function BlogIndexPage() {
       "@type": "Blog",
       name: "MacVoice Blog",
       url: `${BASE}/blog`,
-      publisher: { "@id": `${BASE}/#organization` },
+      publisher: publisherSchema,
     },
   ];
 

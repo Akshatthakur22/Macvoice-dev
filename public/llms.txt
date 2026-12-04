@@ -21,7 +21,7 @@ MacVoice is a native Swift menu bar app (under 1 MB) made by independent develop
 - Saved data: settings, custom words and replacements, in local macOS preferences.
 
 ## Pricing
-- Free: every feature, no account, no trial, no subscription, on any number of Macs. Optional one-time contributions (from $3) fund development; contributions have a 14-day refund.
+- Free: every feature, no account, no trial, no subscription, on any number of Macs. Optional one-time "buy me a coffee" contributions ($3 a coffee, through Polar) fund development; contributions have a 14-day refund.
 
 ## Requirements
 - macOS 26 (Tahoe) or later. Built for Apple Silicon Macs.

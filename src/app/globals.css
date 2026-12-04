@@ -263,3 +263,25 @@ dialog::backdrop {
 .post-body th { background: #F5F5F7; color: #6E6E73; font-weight: 600; text-align: left; padding: 0.7em 1em; }
 .post-body td { padding: 0.7em 1em; border-top: 1px solid #E8E8ED; vertical-align: top; }
 .post-body hr { border: 0; border-top: 1px solid #E8E8ED; margin: 2.5em 0; }
+
+/* Homebrew terminal (BrewInstall variant="terminal"): output lines print in turn. */
+@keyframes term-line {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes term-caret {
+  50% { opacity: 0; }
+}
+.term-line { animation: term-line 0.35s var(--ease-soft) both; }
+.term-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: rgb(255 255 255 / 0.7);
+  animation: term-caret 1.1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-line { animation: none; }
+  .term-caret { animation: none; }
+}

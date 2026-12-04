@@ -6,21 +6,15 @@ import { PricingSection } from "@/components/home/PricingSection";
 import { ComparisonTable } from "@/components/home/ComparisonTable";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { homeFaqs } from "@/lib/faq";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pricing — Free, Every Feature",
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing: Free Mac Dictation, No Subscription",
   description:
-    "MacVoice is free to download and use: every feature, no account, no trial, no subscription. Back it with a one-time contribution if it earns its place.",
-  alternates: {
-    canonical: "https://macvoice.akshatt.in/pricing",
-  },
-  openGraph: {
-    title: "MacVoice is free. Every feature.",
-    description:
-      "Private, on-device voice typing for Mac. Free to download and use. Optional one-time contributions fund development.",
-    url: "https://macvoice.akshatt.in/pricing",
-  },
-};
+    "MacVoice is free: every feature, no account, no trial, no subscription. Install with one Homebrew command, and buy me a coffee if it earns its place.",
+  path: "/pricing",
+  socialTitle: "MacVoice is free. Every feature.",
+});
 
 const pricingBreadcrumb = buildBreadcrumbSchema([
   { name: "Home", item: "https://macvoice.akshatt.in" },
@@ -33,7 +27,7 @@ const pricingProductSchema = {
   name: "MacVoice",
   image: "https://macvoice.akshatt.in/brand/macvoice-icon-dark-1024.png",
   description:
-    "Free on-device voice typing for macOS. Every feature included, no account or subscription. Optional one-time contributions support development.",
+    "Free on-device voice typing for macOS. Every feature included, no account or subscription. Optional one-time coffees support development.",
   brand: { "@type": "Brand", name: "MacVoice" },
   offers: {
     "@type": "Offer",
@@ -56,8 +50,8 @@ export default function PricingPage() {
           as="h1"
           eyebrow="Pricing"
           title="Free for everyone."
-          muted="Funded by people who love it."
-          description="Every feature, no account, no trial, no subscription. If MacVoice earns its place on your Mac, you can back it with a one-time contribution."
+          muted="Fuelled by coffee."
+          description="Every feature, no account, no trial, no subscription. Install it with one command, and if MacVoice earns its place on your Mac, buy me a coffee."
         />
       </Container>
 

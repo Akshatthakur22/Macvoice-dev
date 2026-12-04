@@ -17,6 +17,11 @@ import { categories, type BlogCategory } from "@/content/blog/categories";
  *   primaryKeyword: "…"
  *   tldr: "…"                   (2–3 sentence direct answer shown first)
  *   faq: [{"q": "…", "a": "…"}] (optional, rendered + FAQPage schema)
+ *   seoTitle: "…"               (optional, the <title> tag if it should differ
+ *                                from the H1; keep it under ~60 characters)
+ *   related: ["slug", …]        (optional, hand-picked related guides)
+ *   callout: "apple-dictation"  (optional, a key from callouts.ts; shown where
+ *                                the body has <!-- macvoice -->, else after it)
  *   draft: true                 (optional, hides the post everywhere)
  *   ---
  */
@@ -29,6 +34,7 @@ export interface FaqEntry {
 export interface PostMeta {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   published: string;
   updated?: string;
@@ -36,8 +42,13 @@ export interface PostMeta {
   primaryKeyword: string;
   tldr: string;
   faq: FaqEntry[];
+  related: string[];
+  callout?: string;
   draft: boolean;
   readingMinutes: number;
+  wordCount: number;
+  /** Slugs of other posts this post links to. */
+  links: string[];
 }
 
 export interface Post extends PostMeta {
@@ -122,10 +133,14 @@ function load(file: string): Post {
     throw new Error(`Post ${slug} has unknown category "${String(data.category)}"`);
   }
   const words = body.split(/\s+/).filter(Boolean).length;
+  const links = [...new Set([...body.matchAll(/\]\(\/blog\/([a-z0-9-]+)/g)].map((m) => m[1]))].filter(
+    (s) => s !== slug
+  );
   const { html, toc } = render(body);
   return {
     slug,
     title: data.title as string,
+    seoTitle: data.seoTitle as string | undefined,
     description: data.description as string,
     published: data.published as string,
     updated: data.updated as string | undefined,
@@ -133,8 +148,12 @@ function load(file: string): Post {
     primaryKeyword: (data.primaryKeyword as string) ?? "",
     tldr: data.tldr as string,
     faq: (data.faq as FaqEntry[]) ?? [],
+    related: (data.related as string[]) ?? [],
+    callout: data.callout as string | undefined,
+    links,
     draft: Boolean(data.draft),
     readingMinutes: Math.max(2, Math.round(words / 220)),
+    wordCount: words,
     html,
     toc,
   };
@@ -163,12 +182,24 @@ export function getPostsByCategory(category: string): Post[] {
   return getAllPosts().filter((p) => p.category === category);
 }
 
-/** Same-category posts first, then others; never the post itself. */
-export function getRelatedPosts(post: Post, count = 3): Post[] {
+/**
+ * Related guides, best first: hand-picked `related` slugs, then posts this one
+ * links to, posts that link back to it, and same-category posts. Ties keep the
+ * newest-first order. Never includes the post itself.
+ */
+export function getRelatedPosts(post: Post, count = 4): Post[] {
   const all = getAllPosts().filter((p) => p.slug !== post.slug);
-  const same = all.filter((p) => p.category === post.category);
-  const other = all.filter((p) => p.category !== post.category);
-  return [...same, ...other].slice(0, count);
+  const picked = post.related
+    .map((slug) => all.find((p) => p.slug === slug))
+    .filter((p): p is Post => Boolean(p));
+  const score = (p: Post) =>
+    (post.links.includes(p.slug) ? 3 : 0) + (p.links.includes(post.slug) ? 2 : 0) + (p.category === post.category ? 1 : 0);
+  const rest = all
+    .filter((p) => !picked.includes(p))
+    .map((p, i) => ({ p, i, s: score(p) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .map((x) => x.p);
+  return [...picked, ...rest].slice(0, count);
 }
 
 export function getCategoryFor(post: PostMeta): BlogCategory {

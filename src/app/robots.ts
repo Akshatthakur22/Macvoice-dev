@@ -8,23 +8,23 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/success", "/success/", "/download"],
+        disallow: ["/api/", "/success", "/success/"],
       },
       // Search Engines
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/success", "/success/", "/download"],
+        disallow: ["/api/", "/success", "/success/"],
       },
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/", "/success", "/success/", "/download"],
+        disallow: ["/api/", "/success", "/success/"],
       },
       {
         userAgent: "Applebot",
         allow: "/",
-        disallow: ["/api/", "/success", "/success/", "/download"],
+        disallow: ["/api/", "/success", "/success/"],
       },
       // AI Crawlers & Answer Engines (AEO / GEO)
       {
@@ -43,7 +43,7 @@ export default function robots(): MetadataRoute.Robots {
           "Bytespider",
         ],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/", "/success", "/success/", "/download"],
+        disallow: ["/api/", "/success", "/success/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

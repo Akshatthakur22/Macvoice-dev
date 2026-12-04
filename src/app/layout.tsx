@@ -13,9 +13,11 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const TITLE = "MacVoice — Talk to any Mac app, typed as you speak";
+// Homepage <title> and description: the layout's defaults are the homepage's.
+// Targets "mac voice", "offline mac dictation", "best dictation software for mac".
+const TITLE = "MacVoice: Free Offline Dictation Software for Mac";
 const DESCRIPTION =
-  "Press a shortcut, talk, and MacVoice types clean text at your cursor in any Mac app. On-device and private. Free, with no account or subscription.";
+  "Free offline dictation for Mac. Talk in any app and MacVoice types clean text as you speak: no ums, voice commands, and your voice never leaves your Mac.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://macvoice.akshatt.in"),
@@ -39,8 +41,6 @@ export const metadata: Metadata = {
     "wispr flow alternative",
     "offline dictation macbook",
     "private voice to text macos",
-    "quartz hid voice typing",
-    "swift voice typing app",
   ],
   authors: [{ name: "Akshat Thakur", url: "https://akshatt.in" }],
   creator: "Akshat Thakur",

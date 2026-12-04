@@ -4,15 +4,18 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  outputFileTracingIncludes: {
-    "/api/download": ["./private/releases/**/*", "./releases/**/*"],
-  },
   async redirects() {
     return [
       {
         source: "/releases/:path*",
-        destination: "/pricing",
+        destination: "/download",
         permanent: false,
+      },
+      // MacVoice installs with Homebrew now; old direct-DMG links land on the install page.
+      {
+        source: "/api/download",
+        destination: "/download",
+        permanent: true,
       },
     ];
   },

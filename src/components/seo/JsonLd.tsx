@@ -26,11 +26,16 @@ export const homePageSchema = {
       name: "MacVoice",
       url: "https://macvoice.akshatt.in",
       image: "https://macvoice.akshatt.in/brand/macvoice-icon-dark-1024.png",
+      alternateName: "Mac Voice",
       description:
-        "Private voice typing for Mac. Press a shortcut, speak, and MacVoice types clean text at your cursor in any app, using Apple's on-device speech engine. Removes filler words, follows spoken commands, never uses your clipboard. Free to download and use.",
+        "Free offline dictation software for Mac. Press a shortcut, speak, and MacVoice types clean text at your cursor in any app, using Apple's on-device speech engine (SpeechAnalyzer). Removes filler words, follows spoken commands, never uses your clipboard, never uploads your voice.",
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: "Dictation / Speech to Text",
       operatingSystem: "macOS 26 or later",
+      installUrl: "https://macvoice.akshatt.in/download",
+      downloadUrl: "https://macvoice.akshatt.in/download",
+      isAccessibleForFree: true,
+      inLanguage: "en",
       softwareVersion: "0.1.2",
       fileSize: "1MB",
       offers: {
@@ -38,7 +43,7 @@ export const homePageSchema = {
         price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
-        url: "https://macvoice.akshatt.in/pricing",
+        url: "https://macvoice.akshatt.in/download",
         seller: {
           "@type": "Person",
           name: "Akshat Thakur",
@@ -56,6 +61,8 @@ export const homePageSchema = {
         "Terminal-aware: keeps shell commands runnable",
         "Verbatim and Polished modes",
         "Under 1 MB native Swift app, no account, no analytics",
+        "Installs with one Homebrew command",
+        "Works offline after macOS downloads Apple's speech model once",
         "Free: every feature, no account, no trial, no subscription",
       ],
       author: {
@@ -86,7 +93,7 @@ export const homePageSchema = {
       "@id": "https://macvoice.akshatt.in/#website",
       name: "MacVoice",
       url: "https://macvoice.akshatt.in",
-      description: "Private voice typing for Mac",
+      description: "Free offline dictation software for Mac",
       publisher: {
         "@id": "https://macvoice.akshatt.in/#organization",
       },

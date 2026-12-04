@@ -1,11 +1,13 @@
 ---
 title: "How to Dictate in Slack Without Accidentally Sending the Message"
-description: "Saying “new line” while dictating in Slack, WhatsApp or Teams can send a half-written message. Here's why it happens and how to dictate multi-line messages safely on a Mac."
+seoTitle: "Dictate in Slack Without Sending: The New Line Fix (Mac)"
+description: "How to press Enter in Slack without sending, and how to dictate multi-line messages in Slack, WhatsApp and Teams on a Mac without sending them early."
 published: "2026-11-18"
+updated: "2026-12-04"
 category: "voice-typing-workflows"
 primaryKeyword: "dictate in slack without sending"
-tldr: "In Slack, WhatsApp, Teams and most chat apps, Return sends the message and Shift+Return adds a line break. If your dictation tool turns “new line” into Return, the message goes early. Fix it by changing your chat app’s send key, dictating one line at a time, or using a dictation app that sends Shift+Return in chat apps automatically, which MacVoice does."
-faq: [{"q":"How do I make a new line in Slack without sending?","a":"Press Shift + Return. Slack also has a preference (under Advanced) to change what Enter does when writing a message."},{"q":"Does MacVoice work in Slack in the browser?","a":"Yes. MacVoice recognises Slack and WhatsApp in Safari, Chrome, Arc, Firefox, Edge and other browsers, and sends Shift+Return for ‘new line’ there too."}]
+tldr: "In Slack, WhatsApp, Teams and most chat apps, Return sends and Shift+Return adds a new line. If your dictation tool turns “new line” into Return, the message goes early. Fix it by changing Slack’s send key, dictating one line at a time, or using a dictation app like MacVoice that sends Shift+Return in chat apps."
+faq: [{"q": "How do I press Enter in Slack without sending the message?", "a": "Press Shift + Enter (Shift + Return on a Mac) to start a new line. Or, in Slack’s Preferences → Advanced, set Enter to start a new line; then Cmd + Enter sends."}, {"q": "Does MacVoice work in Slack in the browser?", "a": "Yes. MacVoice recognises Slack and WhatsApp in Safari, Chrome, Arc, Firefox, Edge and other browsers, and sends Shift+Return for ‘new line’ there too."}]
 ---
 
 You're dictating a careful Slack message to your team. You say "new line" to start a list, and before you've said the second sentence the message is gone: sent, half-finished, to the whole channel.
@@ -26,7 +28,7 @@ Many dictation tools handle "new line" the same way in every app. In a chat app,
 
 ## Three ways to fix it
 
-**1. Change which key sends.** Some chat apps let you swap keys so Return adds a line and another shortcut sends. In Slack, look under *Preferences → Advanced*. It works, but changes how you type too, and you must set it up in every app.
+**1. Change which key sends.** Some chat apps let you swap keys so Return adds a line and another shortcut sends. In Slack, look under *Preferences → Advanced* and set Enter to start a new line (Cmd+Enter then sends). It works, but changes how you type too, and you must set it up in every app.
 
 **2. Dictate one line at a time.** Stop dictating, press Shift+Return yourself, start again. Safe but slow.
 

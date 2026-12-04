@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useId, useState } from "react";
-import { AlertCircle, ArrowRight, Check } from "lucide-react";
+import React, { useState } from "react";
+import { AlertCircle, ArrowRight, Check, Coffee, Minus, Plus } from "lucide-react";
 import {
-  SUPPORT_MAX_USD,
-  SUPPORT_MIN_USD,
-  SUPPORT_SUGGESTED_USD,
-  SUPPORT_TIERS,
+  COFFEE_CHOICES,
+  COFFEE_USD,
+  MAX_COFFEES,
+  SUGGESTED_COFFEES,
   SUPPORTER_PERKS,
   isValidSupportAmount,
 } from "@/lib/support";
@@ -38,110 +38,113 @@ function useContribution() {
   return { start, loading, error };
 }
 
+const plural = (n: number) => (n === 1 ? "coffee" : "coffees");
+
+/** A row of cups, one per coffee (capped, with a "+n" after). */
+function Cups({ count }: { count: number }) {
+  const shown = Math.min(count, 8);
+  return (
+    <div aria-hidden="true" className="flex h-7 items-center gap-1">
+      {Array.from({ length: shown }, (_, i) => (
+        <Coffee key={i} className="h-6 w-6 text-[oklch(0.45_0.08_55)]" strokeWidth={2} />
+      ))}
+      {count > shown ? <span className="ml-1 text-[14px] font-semibold text-[oklch(0.45_0.08_55)]">+{count - shown}</span> : null}
+    </div>
+  );
+}
+
 /**
- * Optional one-time contribution. Never blocks the download; the app is
- * free either way.
+ * "Buy me a coffee": an optional one-time contribution through Polar.
+ * Never blocks the install; the app is free either way.
  */
-export function SupportPicker({ className, dark }: { className?: string; dark?: boolean }) {
-  const [choice, setChoice] = useState<number | "custom">(SUPPORT_SUGGESTED_USD);
-  const [custom, setCustom] = useState("");
+export function SupportPicker({ className }: { className?: string }) {
+  const [coffees, setCoffees] = useState(SUGGESTED_COFFEES);
   const { start, loading, error } = useContribution();
-  const customId = useId();
 
-  const amount = choice === "custom" ? Number(custom) : choice;
+  const amount = coffees * COFFEE_USD;
   const valid = isValidSupportAmount(amount);
-
-  const chip = (selected: boolean) =>
-    cn(
-      "flex cursor-pointer flex-col items-center justify-center rounded-tile px-3 py-3 text-center ring-1 transition-colors duration-100",
-      dark
-        ? selected
-          ? "bg-white text-ink ring-white"
-          : "bg-white/5 text-white ring-white/15 hover:bg-white/10"
-        : selected
-          ? "bg-ink text-white ring-ink"
-          : "bg-surface text-ink ring-line hover:ring-line-strong"
-    );
+  const step = (d: number) => setCoffees((c) => Math.min(MAX_COFFEES, Math.max(1, c + d)));
 
   return (
-    <div className={className}>
-      <fieldset>
-        <legend className="sr-only">Choose an amount</legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {SUPPORT_TIERS.map((t) => (
-            <label key={t.usd} className={chip(choice === t.usd)}>
+    <div
+      className={cn(
+        "rounded-card bg-[oklch(0.975_0.025_85)] p-5 ring-1 ring-[oklch(0.9_0.05_85)] sm:p-6",
+        className
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFDD00] shadow-e1">
+          <Coffee className="h-5 w-5 text-ink" strokeWidth={2.25} aria-hidden="true" />
+        </span>
+        <div>
+          <h3 className="text-[19px] font-semibold tracking-[-0.01em] text-ink">Buy me a coffee</h3>
+          <p className="text-caption text-ink-2">${COFFEE_USD} a coffee · one-time · optional</p>
+        </div>
+      </div>
+
+      <fieldset className="mt-5">
+        <legend className="sr-only">How many coffees?</legend>
+        <div className="flex flex-wrap items-center gap-2">
+          {COFFEE_CHOICES.map((n) => (
+            <label
+              key={n}
+              className={cn(
+                "flex h-11 min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-semibold ring-1 transition-colors duration-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+                coffees === n
+                  ? "bg-ink text-white ring-ink"
+                  : "bg-surface text-ink ring-line hover:ring-line-strong"
+              )}
+            >
               <input
                 type="radio"
-                name="support-amount"
-                value={t.usd}
-                checked={choice === t.usd}
-                onChange={() => setChoice(t.usd)}
+                name="coffees"
+                value={n}
+                checked={coffees === n}
+                onChange={() => setCoffees(n)}
                 className="sr-only"
               />
-              <span className="text-[20px] font-semibold tracking-[-0.02em]">${t.usd}</span>
-              <span className={cn("text-[12px]", choice === t.usd ? "opacity-80" : "opacity-65")}>
-                {t.usd === SUPPORT_SUGGESTED_USD ? `${t.label} · suggested` : t.label}
-              </span>
+              <Coffee className="h-4 w-4" aria-hidden="true" />
+              {n}
             </label>
           ))}
-          <label className={chip(choice === "custom")}>
-            <input
-              type="radio"
-              name="support-amount"
-              value="custom"
-              checked={choice === "custom"}
-              onChange={() => setChoice("custom")}
-              className="sr-only"
-            />
-            <span className="text-[20px] font-semibold tracking-[-0.02em]">Other</span>
-            <span className={cn("text-[12px]", choice === "custom" ? "opacity-80" : "opacity-65")}>
-              ${SUPPORT_MIN_USD} or more
-            </span>
-          </label>
+
+          <div className="flex h-11 items-center rounded-full bg-surface ring-1 ring-line">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              disabled={coffees <= 1}
+              aria-label="One fewer coffee"
+              className="flex h-11 w-10 cursor-pointer items-center justify-center rounded-l-full text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Minus className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <output aria-live="polite" className="min-w-[2ch] text-center text-[15px] font-semibold tabular-nums text-ink">
+              {coffees}
+            </output>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              disabled={coffees >= MAX_COFFEES}
+              aria-label="One more coffee"
+              className="flex h-11 w-10 cursor-pointer items-center justify-center rounded-r-full text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </fieldset>
 
-      {choice === "custom" ? (
-        <div className="mt-3">
-          <label htmlFor={customId} className={cn("text-caption", dark ? "text-white/70" : "text-ink-2")}>
-            Amount in US dollars
-          </label>
-          <div
-            className={cn(
-              "mt-1 flex items-center rounded-tile px-3 ring-1 focus-within:ring-2 focus-within:ring-accent",
-              dark ? "bg-white/5 ring-white/15" : "bg-surface ring-line"
-            )}
-          >
-            <span className={dark ? "text-white/60" : "text-ink-2"}>$</span>
-            <input
-              id={customId}
-              inputMode="numeric"
-              pattern="[0-9]*"
-              autoFocus
-              value={custom}
-              onChange={(e) => setCustom(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
-              placeholder={String(SUPPORT_SUGGESTED_USD)}
-              className="h-11 w-full bg-transparent pl-1 text-[16px] outline-none"
-            />
-          </div>
-          {custom && !valid ? (
-            <p className={cn("mt-1 text-caption", dark ? "text-white/70" : "text-ink-2")}>
-              Between ${SUPPORT_MIN_USD} and ${SUPPORT_MAX_USD}, please.
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      <div className="mt-4">
+        <Cups count={coffees} />
+      </div>
 
       <button
         type="button"
         disabled={!valid || loading}
         onClick={() => valid && start(amount)}
-        className={cn(
-          "group mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50",
-          dark ? "bg-white text-ink hover:bg-white/90" : "bg-accent text-white hover:bg-accent-hover"
-        )}
+        className="group mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFDD00] px-6 text-[15px] font-semibold text-ink shadow-[0_2px_0_0_oklch(0.7_0.13_85)] transition-[background-color,translate,box-shadow] duration-100 hover:bg-[#F7D400] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {loading ? "Opening checkout…" : valid ? `Back MacVoice with $${amount}` : "Choose an amount"}
+        {loading ? "Opening checkout…" : `Buy ${coffees} ${plural(coffees)} · $${amount}`}
         {!loading ? (
           <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-soft group-hover:translate-x-[2px]" aria-hidden="true" />
         ) : null}
@@ -154,16 +157,16 @@ export function SupportPicker({ className, dark }: { className?: string; dark?: 
         </p>
       ) : null}
 
-      <ul className={cn("mt-4 space-y-1.5 text-[14px]", dark ? "text-white/75" : "text-ink-2")}>
+      <ul className="mt-5 space-y-1.5 text-[14px] text-ink-2">
         {SUPPORTER_PERKS.map((p) => (
           <li key={p} className="flex items-start gap-2">
-            <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-white" : "text-success-ink")} aria-hidden="true" />
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-success-ink" aria-hidden="true" />
             {p}
           </li>
         ))}
       </ul>
-      <p className={cn("mt-3 text-caption", dark ? "text-white/55" : "text-ink-2")}>
-        One-time, paid securely through Polar. 14-day refund, no questions asked.
+      <p className="mt-3 text-caption text-ink-2">
+        Paid securely through Polar. 14-day refund, no questions asked.
       </p>
     </div>
   );
