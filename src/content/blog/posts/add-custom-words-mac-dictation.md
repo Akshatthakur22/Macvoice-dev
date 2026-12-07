@@ -32,7 +32,7 @@ Limits: it only fixes *consistent* mistakes, and whether it triggers on dictated
 
 ## Option 3: A dictation app with custom vocabulary
 
-Several dictation apps let you list words to recognise. In [MacVoice](/):
+Several dictation apps let you list words to recognise. In [MacVoice's Words tab](/docs#words):
 
 1. Menu bar icon → **MacVoice Settings…** → **Words** tab.
 2. Under **Custom words**, add one word or phrase per line (up to 100):

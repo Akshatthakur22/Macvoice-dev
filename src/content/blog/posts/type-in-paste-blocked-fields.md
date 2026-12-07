@@ -22,7 +22,7 @@ Many dictation apps **insert text by pasting**: they put your words on the clipb
 
 **Dictation that types instead of pastes.** If text arrives as keyboard input, the page sees normal typing, and the paste block doesn't apply.
 
-- [MacVoice](/) always types as keyboard input, so it works in most paste-blocked fields.
+- MacVoice always types as keyboard input, so it [works in most paste-blocked fields](/compatibility#matrix).
 - Apple Dictation inserts text directly in many fields.
 - Typing it yourself, of course.
 

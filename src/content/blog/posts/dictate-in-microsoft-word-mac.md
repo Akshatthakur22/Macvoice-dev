@@ -38,7 +38,7 @@ The Dictate toolbar lets you pick the language and turn auto-punctuation on or o
 
 **Apple Dictation** works in Word like in any app: click in the document and press your shortcut. On many Macs and languages it runs on-device ([check yours](/blog/does-mac-dictation-work-offline)).
 
-**[MacVoice](/)** types into Word as keyboard input, with "um" removal, "new paragraph" and "bullet point" commands, and custom words for names and jargon. It doesn't need Microsoft 365 or an internet connection, and it works the same in Pages, Google Docs and email.
+**[MacVoice](/)** types into Word as keyboard input, with "um" removal, "new paragraph" and "bullet point" commands, and custom words for names and jargon. It doesn't need Microsoft 365 or an internet connection, and it [works the same in Pages, Google Docs and email](/compatibility#matrix).
 
 ## Tips for dictating long Word documents
 

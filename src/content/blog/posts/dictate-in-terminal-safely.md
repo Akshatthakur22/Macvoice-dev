@@ -26,7 +26,7 @@ Dictate into a text editor, fix it, copy, paste into Terminal. Safe, but slow, a
 
 ## Option 2: Use a terminal-aware dictation tool
 
-[MacVoice](/) checks which app is in front. In a terminal (Terminal, iTerm2, Warp, Ghostty, kitty, Alacritty, WezTerm, Hyper, Termius, Prompt) Polished mode switches to a minimal set of rules:
+MacVoice checks which app is in front ([terminal and chat app rules](/docs#terminal)). In a terminal (Terminal, iTerm2, Warp, Ghostty, kitty, Alacritty, WezTerm, Hyper, Termius, Prompt) Polished mode switches to a minimal set of rules:
 
 - ✅ Removes "um", "uh" and stutters
 - ✅ Applies your replacements ("cube control" → `kubectl`)

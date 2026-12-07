@@ -27,7 +27,7 @@ So the model makes a sensible bet, and loses.
 The strongest fix is telling the recogniser which words to expect *while it listens*.
 
 - **Voice Control** on Mac has a **Vocabulary** list ([how to add words](/blog/add-custom-words-mac-dictation)).
-- Many dictation apps have custom words. In [MacVoice](/) you list them in the **Words** tab, and they're passed to Apple's on-device recogniser as hints, so it prefers "Saoirse" over "Sir Shah".
+- Many dictation apps have custom words. In MacVoice you list them in the [**Words** tab](/docs#words), and they're passed to Apple's on-device recogniser as hints, so it prefers "Saoirse" over "Sir Shah".
 
 ## Fix 2: Replacements for stubborn mistakes
 

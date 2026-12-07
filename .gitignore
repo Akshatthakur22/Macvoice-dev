@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Outreach drafts and link log: names editors, not for the public repo
+marketing/outreach/

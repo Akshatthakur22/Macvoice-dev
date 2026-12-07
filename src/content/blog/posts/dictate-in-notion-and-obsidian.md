@@ -26,7 +26,7 @@ Notes are rarely paragraphs. Use voice commands for structure:
 
 - **"new line"** for a line break
 - **"new paragraph"** for a gap
-- **"bullet point"** (in [MacVoice](/)) starts a `- ` list item, which Notion, Obsidian and Bear all turn into a bullet
+- **"bullet point"** (one of [MacVoice's voice commands](/docs#voice-commands)) starts a `- ` list item, which Notion, Obsidian and Bear all turn into a bullet
 
 Example: "Ideas for the launch bullet point short demo video bullet point post on Hacker News bullet point email existing users" becomes:
 

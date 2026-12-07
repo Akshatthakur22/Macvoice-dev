@@ -2,6 +2,7 @@
 title: "Whisper vs Apple Speech Recognition: Which Is Better for Dictation?"
 description: "OpenAI Whisper and Apple's SpeechAnalyzer compared for Mac dictation: accuracy, speed, streaming, languages, app size and privacy, with independent benchmark results."
 published: "2026-11-18"
+updated: "2026-12-07"
 category: "how-speech-to-text-works"
 primaryKeyword: "whisper vs apple speech recognition"
 tldr: "For English dictation on a modern Mac, Apple’s SpeechAnalyzer is fast, streams text while you talk, needs no bundled model and is competitive with Whisper Small in independent tests. Whisper’s strengths are many more languages, larger and more accurate model sizes, and working on older macOS versions, at the cost of big model downloads and usually waiting until you stop speaking."
@@ -24,8 +25,8 @@ Most Mac dictation apps today are built on one of two engines: **OpenAI's Whispe
 
 ## Accuracy
 
-- **Inscribe** (July 2026, LibriSpeech, M2 Pro): SpeechAnalyzer **2.12%** WER clean / **4.56%** noisy vs Whisper Small **3.74%** / **7.95%**.
-- **Argmax** (Whisper tooling vendor, M4 Mac mini): Apple's SpeechTranscriber **14.0** vs whisper-small.en **12.8** error rate on their set, so slightly less accurate but about twice as fast.
+- **[Lyonesse](https://lyonesse.app/blog/apple-speech-api-benchmark.html)**, formerly Inscribe (transcription app maker; July 2026, LibriSpeech, M2 Pro): SpeechAnalyzer **2.12%** WER clean / **4.56%** noisy vs Whisper Small **3.74%** / **7.95%**.
+- **[Argmax](https://www.argmaxinc.com/blog/apple-and-argmax)** (Whisper tooling vendor, June 2025, earnings-call audio, M4 Mac mini): Apple's SpeechTranscriber **14.0** vs whisper-small.en **12.8** error rate on their set, so slightly less accurate but about twice as fast.
 - On the **Open ASR Leaderboard**, Whisper Large v3 averages about **7.4%** WER across English datasets, and some newer open models (like NVIDIA's) score lower.
 
 Takeaway: on English, Apple's engine is in the same league as mid-size Whisper; the biggest local and cloud models can still beat it on difficult audio. What's [WER](/blog/word-error-rate-explained)?

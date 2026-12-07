@@ -28,7 +28,7 @@ Speech engines aim to transcribe **what was said**. For a court transcript or re
 
 ## How MacVoice's cleanup works
 
-[MacVoice](/)'s Polished mode uses fast on-device rules, running in well under a millisecond per phrase:
+MacVoice's [Polished mode](/docs#modes) uses fast on-device rules, running in well under a millisecond per phrase:
 
 - **Fillers removed:** um, umm, uh, uhh, uhm, erm, er, ah.
 - **Accidental repeats collapsed** for short words: "the the", "I I", "to to".

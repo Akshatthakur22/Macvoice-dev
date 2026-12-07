@@ -6,12 +6,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      // MacVoice installs with Homebrew now; old direct-DMG links land on the install page.
+      // Permanent, so search engines move any link value from the old URLs to /download.
       {
         source: "/releases/:path*",
         destination: "/download",
-        permanent: false,
+        permanent: true,
       },
-      // MacVoice installs with Homebrew now; old direct-DMG links land on the install page.
       {
         source: "/api/download",
         destination: "/download",

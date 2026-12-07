@@ -34,7 +34,7 @@ Accessibility is one of the most powerful permissions on a Mac. An app with it *
 
 ## How MacVoice uses it
 
-Since we're asking you to trust us, here's exactly what [MacVoice](/) does with Accessibility:
+Since we're asking you to trust us, here's exactly what MacVoice does with Accessibility (also on our [privacy page](/privacy#permissions)):
 
 - **Types your dictated text** into the focused app as keyboard events.
 - **Reads up to 3 characters before your cursor** when a dictation starts, so it can add a space or skip a capital letter correctly.
