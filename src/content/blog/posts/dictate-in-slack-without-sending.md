@@ -36,7 +36,7 @@ Many dictation tools handle "new line" the same way in every app. In a chat app,
 
 ## How MacVoice handles chat apps
 
-[MacVoice](/) does option 3 automatically. It recognises:
+MacVoice does option 3 automatically in [Slack and other chat apps](/compatibility#matrix). It recognises:
 
 - Slack, WhatsApp, Microsoft Teams, Discord, Telegram, Messages, Signal, Messenger and Element
 - Slack and WhatsApp in Safari, Chrome, Arc, Firefox, Edge and other browsers

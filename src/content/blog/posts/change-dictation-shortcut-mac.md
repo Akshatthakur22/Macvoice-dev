@@ -39,4 +39,4 @@ Still not working? See [Mac dictation not working: 10 fixes](/blog/mac-dictation
 
 ## MacVoice's shortcut
 
-[MacVoice](/) uses **Option + Space** by default, which rarely clashes with anything. To change it: menu bar icon → **MacVoice Settings…** → **Shortcut** tab → click the shortcut button → press your new combination (it must include Control, Option or Command). If the keys are already taken, MacVoice keeps your old shortcut and tells you. Press the same shortcut once to start and again to stop.
+MacVoice uses **Option + Space** by default, which rarely clashes with anything. To [change the MacVoice shortcut](/docs#shortcuts): menu bar icon → **MacVoice Settings…** → **Shortcut** tab → click the shortcut button → press your new combination (it must include Control, Option or Command). If the keys are already taken, MacVoice keeps your old shortcut and tells you. Press the same shortcut once to start and again to stop.

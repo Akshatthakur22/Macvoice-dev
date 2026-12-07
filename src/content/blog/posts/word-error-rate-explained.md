@@ -2,6 +2,7 @@
 title: "Word Error Rate (WER) Explained: How Speech Recognition Accuracy Is Measured"
 description: "What word error rate means, how it's calculated with a simple example, what counts as a good WER, and why published accuracy numbers often don't match real life."
 published: "2026-11-18"
+updated: "2026-12-07"
 category: "how-speech-to-text-works"
 primaryKeyword: "word error rate explained"
 tldr: "Word error rate (WER) is the standard accuracy measure for speech-to-text: the number of substituted, deleted and inserted words divided by the number of words actually spoken. Lower is better. Strong modern engines score in the low single digits on clean English benchmarks, but real-world audio, accents and jargon push it higher."
@@ -28,13 +29,13 @@ You said 7 words. The engine made 2 substitutions, 1 deletion and 1 insertion: 4
 
 ## What do real systems score?
 
-On the [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard), a public benchmark that standardises how text is normalised, the best open English models average **around 5–8% WER** across several datasets; OpenAI's Whisper Large v3 was reported at about 7.4%.
+On the [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard), a public benchmark that standardises how text is normalised, the best open English models average **around 5–8% WER** across several datasets; OpenAI's Whisper Large v3 averaged 7.44% in the [leaderboard's March 2026 results](https://arxiv.org/abs/2510.06961).
 
-On clean read speech (the LibriSpeech dataset), an independent test in 2026 reported **Apple's SpeechAnalyzer at about 2.1% WER**, versus 3.7% for Whisper Small. Another comparison, by Argmax, found Apple's engine faster but slightly less accurate than Whisper Small on their test set. See [Whisper vs Apple speech recognition](/blog/whisper-vs-apple-speech-recognition).
+On clean read speech (the LibriSpeech dataset), a [July 2026 benchmark](https://lyonesse.app/blog/apple-speech-api-benchmark.html) by the maker of a transcription app reported **Apple's SpeechAnalyzer at about 2.1% WER**, versus 3.7% for Whisper Small. Another comparison, [by Argmax](https://www.argmaxinc.com/blog/apple-and-argmax), found Apple's engine faster but slightly less accurate than Whisper Small on their test set. See [Whisper vs Apple speech recognition](/blog/whisper-vs-apple-speech-recognition), and our [speech recognition accuracy statistics](/blog/dictation-statistics#speech-recognition-accuracy) for every benchmark with its source.
 
 ## Why published numbers don't match your experience
 
-1. **Normalisation.** Is "12" the same as "twelve"? Does punctuation count? One analysis showed the *same* transcript scoring 55% or 9% WER depending on these choices.
+1. **Normalisation.** Is "12" the same as "twelve"? Does punctuation count? In one [worked example from AssemblyAI](https://www.assemblyai.com/blog/speech-to-text-accuracy), the *same* transcript scores 57.1% WER raw and 12.5% after normalisation.
 2. **Test audio.** Benchmarks often use clean, read speech. Your audio has background noise, natural pauses and "um"s.
 3. **Vocabulary.** Benchmarks rarely include your colleague's name or your product.
 4. **Accent.** Models do best on speech that resembles their training data ([accents](/blog/voice-typing-with-an-accent)).

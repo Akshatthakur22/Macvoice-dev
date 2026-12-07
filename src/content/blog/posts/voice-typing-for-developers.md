@@ -28,7 +28,7 @@ Developers type all day, but a surprising amount of it isn't code. It's explaini
 
 ## Three traps and how to avoid them
 
-**1. Jargon.** Speech engines don't know "kubectl", "PostgreSQL" or your service names. Add them as custom words. In [MacVoice](/) that's the Words tab, which biases Apple's recognizer toward your spellings. Use replacements for awkward ones: `cube control => kubectl`.
+**1. Jargon.** Speech engines don't know "kubectl", "PostgreSQL" or your service names. Add them as custom words. In MacVoice that's the [Words tab](/docs#words), which biases Apple's recognizer toward your spellings. Use replacements for awkward ones: `cube control => kubectl`.
 
 **2. Terminal.** Dictating into a terminal is risky: capital letters, a trailing period or an accidental Return can break or run a command. MacVoice detects Terminal, iTerm2, Warp, Ghostty, kitty and others and only removes fillers there. Details: [dictating in Terminal safely](/blog/dictate-in-terminal-safely).
 

@@ -35,7 +35,7 @@ Say it in this order. You don't need to be formal:
 
 ## Get technical words right
 
-AI prompts are full of jargon: library names, function names, product names. Teach your dictation tool those words. In [MacVoice](/), add them to **Custom words** in the Words tab ("PostgreSQL", "useEffect", "Kubernetes") so Apple's recognizer prefers those spellings. More in [why dictation gets names wrong](/blog/why-dictation-gets-names-wrong).
+AI prompts are full of jargon: library names, function names, product names. Teach your dictation tool those words. In MacVoice, add them to [**Custom words** in the Words tab](/docs#words) ("PostgreSQL", "useEffect", "Kubernetes") so Apple's recognizer prefers those spellings. More in [why dictation gets names wrong](/blog/why-dictation-gets-names-wrong).
 
 ## Avoid early sends
 

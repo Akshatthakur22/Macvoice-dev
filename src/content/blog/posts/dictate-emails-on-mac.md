@@ -36,7 +36,7 @@ Speaking in **whole sentences** gives better punctuation than stopping mid-thoug
 
 ## Speed up the boring parts
 
-Most of us type the same snippets dozens of times a week: sign-offs, our phone number, a meeting link. In [MacVoice](/), add **Replacements** (Words tab):
+Most of us type the same snippets dozens of times a week: sign-offs, our phone number, a meeting link. In MacVoice, add [**Replacements** (Words tab)](/docs#words):
 
 ```
 sign off => Best regards,\nPriya

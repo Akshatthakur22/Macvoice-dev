@@ -43,7 +43,7 @@ Fixing errors by keyboard brings the strain back. Cut corrections by:
 
 - Adding names and jargon as [custom words](/blog/add-custom-words-mac-dictation).
 - Using a tool that removes "um"s and stutters automatically ([why](/blog/why-dictation-removes-filler-words)).
-- Using voice to undo. In [MacVoice](/), "scratch that" deletes the last sentence without touching the keyboard.
+- Using voice to undo. In MacVoice, the ["scratch that" voice command](/docs#voice-commands) deletes the last sentence without touching the keyboard.
 
 ## A low-strain setup on a Mac
 
