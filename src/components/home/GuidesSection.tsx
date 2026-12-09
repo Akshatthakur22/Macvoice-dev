@@ -8,17 +8,19 @@ import { categories } from "@/content/blog/categories";
 import { getPostBySlug, type Post } from "@/lib/blog";
 
 /**
- * Homepage links to the guides people already find in search, so the
- * homepage's authority flows to them. Order = Search Console impressions
- * (Nov 2026); revisit when that changes.
+ * Homepage links to the guides closest to page 1 in Google, so the
+ * homepage's authority pushes them over. Picked from Search Console
+ * (28 days to 7 Dec 2026): average position 12–22 with real impressions.
+ * Pages stuck at 40+ (Dragon, iPhone, "what is speech to text") need
+ * backlinks more than homepage links. Revisit monthly.
  */
 const FEATURED = [
-  "best-microphone-for-dictation",
-  "iphone-dictation-guide",
-  "dragon-dictation-mac-alternatives",
-  "apple-speechanalyzer-explained",
-  "how-speech-to-text-works",
-  "superwhisper-alternatives",
+  "apple-speechanalyzer-explained", // pos 17.7, 69 impressions
+  "dictate-in-notion-and-obsidian", // pos 12.8, 54 impressions
+  "why-dictation-gets-names-wrong", // pos 13.9
+  "on-device-vs-cloud-speech-recognition", // pos 15.7
+  "speech-to-text-accuracy-tips", // pos 21
+  "best-microphone-for-dictation", // most impressions (81), pos 38
 ];
 
 export function GuidesSection() {

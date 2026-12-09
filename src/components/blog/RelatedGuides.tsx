@@ -8,7 +8,15 @@ import type { PostMeta } from "@/lib/blog";
  * "Related guides & comparisons" at the end of every post. Descriptive anchor
  * text (the target's own title) helps readers and search engines alike.
  */
-export function RelatedGuides({ posts, title = "Related guides & comparisons" }: { posts: PostMeta[]; title?: string }) {
+export function RelatedGuides({
+  posts,
+  title = "Related guides & comparisons",
+  cta = "Read guide",
+}: {
+  posts: PostMeta[];
+  title?: string;
+  cta?: string;
+}) {
   if (posts.length === 0) return null;
   return (
     <nav aria-labelledby="related-guides" className="mt-14">
@@ -32,7 +40,7 @@ export function RelatedGuides({ posts, title = "Related guides & comparisons" }:
                 <span className="font-semibold leading-snug text-[#1D1D1F] group-hover:text-[#0071E3]">{p.title}</span>
                 <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6E6E73]">{p.description}</span>
                 <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-medium text-[#0071E3]">
-                  Read guide <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  {cta} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </Link>
             </li>

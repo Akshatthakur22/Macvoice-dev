@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { categories, getCategory } from "@/content/blog/categories";
-import { getPostsByCategory, formatDate } from "@/lib/blog";
+import { getPostsByCategory, formatDate, postLabels } from "@/lib/blog";
 import { SITE_URL, pageMetadata } from "@/lib/seo";
 
 const BASE = SITE_URL;
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: PageProps<"/blog/category
                 </h2>
                 <p className="text-sm text-[#6E6E73] leading-relaxed mb-2">{p.description}</p>
                 <div className="text-xs text-[#6E6E73]">
-                  <time dateTime={p.published}>{formatDate(p.published)}</time> · {p.readingMinutes} min read
+                  <time dateTime={p.published}>{formatDate(p.published, p.lang)}</time> · {p.readingMinutes} {postLabels(p.lang).minRead}
                 </div>
               </article>
             </li>

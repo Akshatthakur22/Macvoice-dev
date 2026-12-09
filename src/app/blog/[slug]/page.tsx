@@ -16,6 +16,7 @@ import {
   getRelatedPosts,
   getCategoryFor,
   formatDate,
+  postLabels,
 } from "@/lib/blog";
 import { SITE_NAME, SITE_URL as BASE, authorSchema, fitTitle, publisherSchema } from "@/lib/seo";
 
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   if (!post) return {};
   const url = `${BASE}/blog/${post.slug}`;
   const image = `${BASE}/blog/cover/${post.slug}`;
+  const t = postLabels(post.lang);
   return {
     title: fitTitle(post.seoTitle ?? post.title),
     description: post.description,
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     openGraph: {
       type: "article",
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale: t.ogLocale,
       title: post.title,
       description: post.description,
       url,
@@ -66,6 +68,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const category = getCategoryFor(post);
   const url = `${BASE}/blog/${post.slug}`;
   const image = `${BASE}/blog/cover/${post.slug}`;
+  const t = postLabels(post.lang);
 
   const schemas: Record<string, unknown>[] = [
     {
@@ -80,7 +83,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       url,
       image: { "@type": "ImageObject", url: image, width: 1200, height: 630 },
-      inLanguage: "en",
+      inLanguage: post.lang,
       articleSection: category.name,
       keywords: post.primaryKeyword,
       wordCount: post.wordCount,
@@ -115,10 +118,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     <div className="py-12 sm:py-16 bg-[#FFFFFF]">
       <JsonLd schema={schemas} />
       <Container size="narrow">
-        <article className="max-w-2xl mx-auto">
+        <article lang={post.lang} className="max-w-2xl mx-auto">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#6E6E73] mb-6">
             <Link href="/blog" className="inline-flex items-center gap-1 text-[#0071E3] hover:underline">
-              <ArrowLeft className="w-3.5 h-3.5" /> Blog
+              <ArrowLeft className="w-3.5 h-3.5" /> {t.blog}
             </Link>
             <span>/</span>
             <Link href={`/blog/category/${category.slug}`} className="hover:underline" style={{ color: category.color }}>
@@ -132,23 +135,25 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             </h1>
             <p className="text-base sm:text-lg text-[#6E6E73] leading-relaxed mb-4">{post.description}</p>
             <div className="text-sm text-[#6E6E73]">
-              By <a href="https://akshatt.in" className="hover:underline text-[#1D1D1F]">Akshat Thakur</a>, maker of MacVoice ·{" "}
+              {t.by} <a href="https://akshatt.in" className="hover:underline text-[#1D1D1F]">Akshat Thakur</a>, {t.maker} ·{" "}
               <time dateTime={post.updated ?? post.published}>
-                {post.updated ? `Updated ${formatDate(post.updated)}` : formatDate(post.published)}
+                {post.updated
+                  ? `${t.updated} ${formatDate(post.updated, post.lang)}`
+                  : formatDate(post.published, post.lang)}
               </time>{" "}
-              · {post.readingMinutes} min read
+              · {post.readingMinutes} {t.minRead}
             </div>
           </header>
 
           <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-[#EAF3FF] border border-[#0071E3]/20">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#0071E3] mb-2">Short answer</div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#0071E3] mb-2">{t.shortAnswer}</div>
             <p className="text-[15px] text-[#1D1D1F] leading-relaxed">{post.tldr}</p>
           </div>
 
           {/* eslint-disable-next-line @next/next/no-img-element -- prerendered PNG route, fixed size */}
           <img
             src={`/blog/cover/${post.slug}`}
-            alt={`${post.title} (cover image)`}
+            alt={`${post.title} (${t.coverAlt})`}
             width={1200}
             height={630}
             className="w-full h-auto rounded-2xl border border-[#E8E8ED] mb-8"
@@ -157,7 +162,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
           {post.toc.length >= 3 && (
             <nav aria-label="Contents" className="mb-10 p-5 rounded-2xl border border-[#E8E8ED]">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-3">In this guide</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73] mb-3">{t.contents}</div>
               <ol className="space-y-1.5 text-sm list-decimal pl-5">
                 {post.toc.map((h) => (
                   <li key={h.id}>
@@ -177,7 +182,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           {post.faq.length > 0 && (
             <section className="mt-12" aria-labelledby="faq">
               <h2 id="faq" className="text-2xl font-bold tracking-tight text-[#1D1D1F] mb-4">
-                Frequently asked questions
+                {t.faq}
               </h2>
               <div className="space-y-3">
                 {post.faq.map((f) => (
@@ -193,19 +198,16 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           )}
 
           <aside className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#F5F5F7] border border-[#E8E8ED]">
-            <h2 className="text-xl font-bold text-[#1D1D1F] mb-2">Voice typing that stays on your Mac</h2>
-            <p className="text-sm text-[#6E6E73] leading-relaxed mb-5">
-              MacVoice types what you say at your cursor in any Mac app. It removes the “ums”, follows commands like “new line”
-              and “scratch that”, never touches your clipboard, and never uploads your voice. Free, with no account.
-            </p>
+            <h2 className="text-xl font-bold text-[#1D1D1F] mb-2">{t.asideTitle}</h2>
+            <p className="text-sm text-[#6E6E73] leading-relaxed mb-5">{t.asideBody}</p>
             <BrewInstall className="mb-4 bg-white" />
             <Button href="/download" variant="primary" size="md" className="group">
-              Install MacVoice free
+              {t.install}
               <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
             </Button>
           </aside>
 
-          <RelatedGuides posts={related} />
+          <RelatedGuides posts={related} title={t.related} cta={t.readGuide} />
         </article>
       </Container>
     </div>

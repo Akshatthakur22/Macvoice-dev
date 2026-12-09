@@ -10,6 +10,8 @@ faq: [{"q":"Does Notion have voice typing?","a":"Notion’s AI Meeting Notes can
 
 Notes apps are where ideas go to live, and ideas arrive faster than you can type. Voice capture closes that gap.
 
+*Auf Deutsch: [Text in Obsidian diktieren – auf Mac, iPhone, Windows und Android](/blog/obsidian-text-diktieren).*
+
 ## What's built in
 
 | App | Built-in dictation | What to use |

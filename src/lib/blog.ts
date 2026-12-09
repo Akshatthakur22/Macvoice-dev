@@ -23,6 +23,9 @@ import { categories, type BlogCategory } from "@/content/blog/categories";
  *   callout: "apple-dictation"  (optional, a key from callouts.ts; shown where
  *                                the body has <!-- macvoice -->, else after it)
  *   draft: true                 (optional, hides the post everywhere)
+ *   lang: "de"                  (optional, BCP 47 language of the post; default
+ *                                "en". Sets the article's lang, inLanguage and
+ *                                the post page's own labels)
  *   ---
  */
 
@@ -45,6 +48,8 @@ export interface PostMeta {
   related: string[];
   callout?: string;
   draft: boolean;
+  /** BCP 47 language code of the post body, e.g. "en" or "de". */
+  lang: string;
   readingMinutes: number;
   wordCount: number;
   /** Slugs of other posts this post links to. */
@@ -152,6 +157,7 @@ function load(file: string): Post {
     callout: data.callout as string | undefined,
     links,
     draft: Boolean(data.draft),
+    lang: (data.lang as string | undefined) ?? "en",
     readingMinutes: Math.max(2, Math.round(words / 220)),
     wordCount: words,
     html,
@@ -202,12 +208,58 @@ export function getRelatedPosts(post: Post, count = 4): Post[] {
   return [...picked, ...rest].slice(0, count);
 }
 
+/** UI labels on a post page, in the post's own language. */
+const POST_LABELS = {
+  en: {
+    blog: "Blog",
+    by: "By",
+    maker: "maker of MacVoice",
+    updated: "Updated",
+    minRead: "min read",
+    shortAnswer: "Short answer",
+    coverAlt: "cover image",
+    contents: "In this guide",
+    faq: "Frequently asked questions",
+    related: "Related guides & comparisons",
+    readGuide: "Read guide",
+    asideTitle: "Voice typing that stays on your Mac",
+    asideBody:
+      "MacVoice types what you say at your cursor in any Mac app. It removes the “ums”, follows commands like “new line” and “scratch that”, never touches your clipboard, and never uploads your voice. Free, with no account.",
+    install: "Install MacVoice free",
+    ogLocale: "en_US",
+  },
+  de: {
+    blog: "Blog",
+    by: "Von",
+    maker: "Entwickler von MacVoice",
+    updated: "Aktualisiert am",
+    minRead: "Min. Lesezeit",
+    shortAnswer: "Kurze Antwort",
+    coverAlt: "Titelbild",
+    contents: "In dieser Anleitung",
+    faq: "Häufige Fragen",
+    related: "Weitere Anleitungen (auf Englisch)",
+    readGuide: "Anleitung lesen",
+    asideTitle: "Diktieren, das auf deinem Mac bleibt",
+    asideBody:
+      "MacVoice tippt, was du sagst, direkt an der Cursorposition – in jeder Mac-App. Es nutzt Apples Spracherkennung auf dem Gerät, lädt deine Stimme nie hoch und rührt deine Zwischenablage nicht an. Kostenlos, ohne Konto.",
+    install: "MacVoice kostenlos installieren",
+    ogLocale: "de_DE",
+  },
+} as const;
+
+export type PostLabels = (typeof POST_LABELS)[keyof typeof POST_LABELS];
+
+export function postLabels(lang: string): PostLabels {
+  return lang in POST_LABELS ? POST_LABELS[lang as keyof typeof POST_LABELS] : POST_LABELS.en;
+}
+
 export function getCategoryFor(post: PostMeta): BlogCategory {
   return categories.find((c) => c.slug === post.category)!;
 }
 
-export function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+export function formatDate(iso: string, lang = "en") {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "en" ? "en-US" : lang, {
     year: "numeric",
     month: "long",
     day: "numeric",

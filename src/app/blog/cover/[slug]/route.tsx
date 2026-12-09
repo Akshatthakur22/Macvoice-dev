@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getAllPosts, getPostBySlug, getCategoryFor } from "@/lib/blog";
+import { getAllPosts, getPostBySlug, getCategoryFor, postLabels } from "@/lib/blog";
 
 /**
  * 1200×630 cover image for each post, prerendered at build time.
@@ -45,7 +45,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/blog/cover/[slug]">
           >
             {category.name}
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "#6E6E73" }}>{post.readingMinutes} min read</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#6E6E73" }}>{post.readingMinutes} {postLabels(post.lang).minRead}</div>
         </div>
 
         <div style={{ display: "flex", fontSize: titleSize, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1.5 }}>
