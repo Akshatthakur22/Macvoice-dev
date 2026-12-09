@@ -1,7 +1,7 @@
 ---
 title: "Text in Obsidian diktieren: So geht’s auf Mac, iPhone, Windows und Android"
-seoTitle: "Text in Obsidian diktieren: So geht’s (Mac, iPhone, Windows)"
-description: "Obsidian hat keine eingebaute Diktierfunktion. So sprichst du trotzdem Text in deine Notizen: auf Mac, iPhone, iPad, Windows und Android, mit Befehlen für Absätze."
+seoTitle: "Obsidian: Text auf dem Mac diktieren"
+description: "So diktierst du Text in Obsidian auf dem Mac: mit Apple-Diktat oder MacVoice. Obsidian hat keine eigene Spracheingabe."
 published: "2026-12-09"
 category: "voice-typing-workflows"
 primaryKeyword: "obsidian text diktieren"
